@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:split_receipt/blocs/common.dart';
 import 'package:split_receipt/blocs/custom_split/bloc.dart' as custom_split;
+import 'package:split_receipt/blocs/custom_split/state.dart';
 import 'package:split_receipt/blocs/equal_split/bloc.dart' as equal_split;
 import 'package:split_receipt/blocs/equal_split/state.dart';
 import 'package:split_receipt/blocs/setting/bloc.dart';
@@ -125,20 +126,36 @@ class _TransactionsPageState extends State<TransactionsPage> {
                       onPressed: _onPressAddTransaction,
                       child: Text("Add Transaction")),
                   const SizedBox(height: 16),
-                  BlocBuilder<equal_split.EqualSplitBloc, EqualSplitState>(
-                    builder: (context, state) {
-                      return SingleChildScrollView(
-                        child: Column(
-                          children: state.transactions.map((transaction) {
-                            return TransactionItem(
-                              transaction: transaction,
-                              onRemoveTransaction: _onRemoveTransaction,
-                            );
-                          }).toList(),
-                        ),
-                      );
-                    },
-                  )
+                  if (splitType == SplitType.equal)
+                    BlocBuilder<equal_split.EqualSplitBloc, EqualSplitState>(
+                      builder: (context, state) {
+                        return SingleChildScrollView(
+                          child: Column(
+                            children: state.transactions.map((transaction) {
+                              return TransactionItem(
+                                transaction: transaction,
+                                onRemoveTransaction: _onRemoveTransaction,
+                              );
+                            }).toList(),
+                          ),
+                        );
+                      },
+                    ),
+                  if (splitType == SplitType.custom)
+                    BlocBuilder<custom_split.CustomSplitBloc, CustomSplitState>(
+                      builder: (context, state) {
+                        return SingleChildScrollView(
+                          child: Column(
+                            children: state.transactions.map((transaction) {
+                              return TransactionItem(
+                                transaction: transaction,
+                                onRemoveTransaction: _onRemoveTransaction,
+                              );
+                            }).toList(),
+                          ),
+                        );
+                      },
+                    )
                 ],
               ),
             ),
