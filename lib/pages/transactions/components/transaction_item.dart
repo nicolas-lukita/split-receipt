@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:split_receipt/blocs/equal_split/state.dart';
+import 'package:split_receipt/blocs/common.dart';
 
 class TransactionItem extends StatelessWidget {
   const TransactionItem(
