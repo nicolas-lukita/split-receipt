@@ -36,6 +36,10 @@ class EqualSplitState extends Equatable {
   List<Object?> get props => [transactions, numberOfPeople];
 
   bool get isLoading => blocState?.status == BlocStatus.isLoading;
+
+  double get totalTransactionAmount => transactions.isNotEmpty
+      ? transactions.fold(0, (prev, tx) => prev + tx.amount)
+      : 0;
 }
 
 @JsonSerializable()

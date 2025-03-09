@@ -5,6 +5,7 @@ import 'package:split_receipt/blocs/equal_split/bloc.dart';
 import 'package:split_receipt/blocs/equal_split/state.dart';
 import 'package:split_receipt/components/bottom_button.dart';
 import 'package:split_receipt/components/page_container.dart';
+import 'package:split_receipt/pages/num_people/num_people_page.dart';
 import 'package:split_receipt/pages/transactions/components/transaction_item.dart';
 import 'package:split_receipt/pages/transactions/components/transaction_textfield.dart';
 
@@ -29,19 +30,19 @@ class _TransactionsPageState extends State<TransactionsPage> {
   String transactionName = '';
   double transactionAmount = 0;
 
-  onChangeTransactionName(String value) {
+  _onChangeTransactionName(String value) {
     setState(() {
       transactionName = value;
     });
   }
 
-  onChangeTransactionAmount(String value) {
+  _onChangeTransactionAmount(String value) {
     setState(() {
       transactionAmount = double.parse(value);
     });
   }
 
-  onPressAddTransaction() {
+  _onPressAddTransaction() {
     // TODO: add validator here
 
     context.read<EqualSplitBloc>().add(AddTransaction(
@@ -60,10 +61,15 @@ class _TransactionsPageState extends State<TransactionsPage> {
     FocusScope.of(context).unfocus();
   }
 
-  onRemoveTransaction(String transactionId) {
+  _onRemoveTransaction(String transactionId) {
     context
         .read<EqualSplitBloc>()
         .add(RemoveTransaction(transactionId: transactionId));
+  }
+
+  _onPressContinue() {
+    //TODO: validate transactions first
+    context.push(NumPeoplePage.path);
   }
 
   @override
@@ -81,17 +87,17 @@ class _TransactionsPageState extends State<TransactionsPage> {
                     TransactionTextfield(
                       prefix: Text("Name"),
                       controller: transactionNameController,
-                      onChanged: onChangeTransactionName,
+                      onChanged: _onChangeTransactionName,
                     ),
                     const SizedBox(height: 8),
                     TransactionTextfield(
                       prefix: Text("\$"),
                       controller: transactionAmountController,
-                      onChanged: onChangeTransactionAmount,
+                      onChanged: _onChangeTransactionAmount,
                     ),
                     const SizedBox(height: 16),
                     ElevatedButton(
-                        onPressed: onPressAddTransaction,
+                        onPressed: _onPressAddTransaction,
                         child: Text("Add Transaction")),
                     const SizedBox(height: 16),
                     BlocBuilder<EqualSplitBloc, EqualSplitState>(
@@ -101,7 +107,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
                             children: state.transactions.map((transaction) {
                               return TransactionItem(
                                 transaction: transaction,
-                                onRemoveTransaction: onRemoveTransaction,
+                                onRemoveTransaction: _onRemoveTransaction,
                               );
                             }).toList(),
                           ),
@@ -113,71 +119,71 @@ class _TransactionsPageState extends State<TransactionsPage> {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Column(
-              children: [
-                const Text("Add Tip"),
-                Row(
-                  children: [
-                    Container(
-                      height: 50,
-                      width: 50,
-                      padding: EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.amber,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Center(child: Text("\$5")),
-                    ),
-                    Container(
-                      height: 50,
-                      width: 50,
-                      padding: EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.amber,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Center(child: Text("\$5")),
-                    ),
-                    Container(
-                      height: 50,
-                      width: 50,
-                      padding: EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.amber,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Center(child: Text("\$5")),
-                    ),
-                    Container(
-                      height: 50,
-                      width: 50,
-                      padding: EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.amber,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Center(child: Text("\$5")),
-                    ),
-                    Container(
-                      height: 50,
-                      width: 50,
-                      padding: EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.amber,
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Center(child: Text("\$5")),
-                    ),
-                  ],
-                )
-              ],
-            ),
-          ),
+          // Padding(
+          //   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          //   child: Column(
+          //     children: [
+          //       const Text("Add Tip"),
+          //       Row(
+          //         children: [
+          //           Container(
+          //             height: 50,
+          //             width: 50,
+          //             padding: EdgeInsets.all(8),
+          //             decoration: BoxDecoration(
+          //               color: Colors.amber,
+          //               borderRadius: BorderRadius.circular(100),
+          //             ),
+          //             child: Center(child: Text("\$5")),
+          //           ),
+          //           Container(
+          //             height: 50,
+          //             width: 50,
+          //             padding: EdgeInsets.all(8),
+          //             decoration: BoxDecoration(
+          //               color: Colors.amber,
+          //               borderRadius: BorderRadius.circular(100),
+          //             ),
+          //             child: Center(child: Text("\$5")),
+          //           ),
+          //           Container(
+          //             height: 50,
+          //             width: 50,
+          //             padding: EdgeInsets.all(8),
+          //             decoration: BoxDecoration(
+          //               color: Colors.amber,
+          //               borderRadius: BorderRadius.circular(100),
+          //             ),
+          //             child: Center(child: Text("\$5")),
+          //           ),
+          //           Container(
+          //             height: 50,
+          //             width: 50,
+          //             padding: EdgeInsets.all(8),
+          //             decoration: BoxDecoration(
+          //               color: Colors.amber,
+          //               borderRadius: BorderRadius.circular(100),
+          //             ),
+          //             child: Center(child: Text("\$5")),
+          //           ),
+          //           Container(
+          //             height: 50,
+          //             width: 50,
+          //             padding: EdgeInsets.all(8),
+          //             decoration: BoxDecoration(
+          //               color: Colors.amber,
+          //               borderRadius: BorderRadius.circular(100),
+          //             ),
+          //             child: Center(child: Text("\$5")),
+          //           ),
+          //         ],
+          //       )
+          //     ],
+          //   ),
+          // ),
           BottomButton(
             title: "Continue",
-            onPressed: () {},
+            onPressed: _onPressContinue,
           )
         ],
       ),
