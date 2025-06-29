@@ -29,6 +29,15 @@ class UpdateListOfPeople extends CustomSplitEvent {
   List<Object?> get props => [listOfPeople];
 }
 
+class UpdateNumberOfPeople extends CustomSplitEvent {
+  final int numberOfPeople;
+
+  UpdateNumberOfPeople({required this.numberOfPeople});
+
+  @override
+  List<Object?> get props => [numberOfPeople];
+}
+
 class ClearCustomSplitState extends CustomSplitEvent {
   @override
   List<Object?> get props => [];

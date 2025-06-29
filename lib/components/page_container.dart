@@ -10,7 +10,7 @@ class PageContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: hideAppbar ? null : AppBar(),
-      body: child,
+      body: SafeArea(child: child),
     );
   }
 }

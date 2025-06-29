@@ -1,52 +1,98 @@
 import 'package:flutter/material.dart';
+import 'package:split_receipt/theme.dart';
 
 class TransactionTextfield extends StatelessWidget {
   const TransactionTextfield(
       {super.key,
       required this.prefix,
       required this.controller,
-      required this.onChanged});
+      required this.onChanged,
+      this.title,
+      this.hint});
   final Widget prefix;
+  final String? title;
+  final String? hint;
   final TextEditingController controller;
   final Function(String) onChanged;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.grey[200],
-        borderRadius: BorderRadius.circular(16),
-      ),
-      height: 50,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            height: 50,
-            width: 100,
-            decoration: BoxDecoration(
-              color: Colors.amber,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(16),
-                bottomLeft: Radius.circular(16),
-              ),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Center(child: prefix),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (title != null)
+          Text(
+            title!,
+            style: TextStyles.title03.apply(color: Colors.black),
           ),
-          Expanded(
-            child: TextField(
-              keyboardType: TextInputType.number,
-              controller: controller,
-              onChanged: onChanged,
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-              ),
+        const SizedBox(
+          height: 4,
+        ),
+        TextFormField(
+          controller: controller,
+          keyboardType: TextInputType.number,
+          onChanged: onChanged,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          decoration: InputDecoration(
+            errorMaxLines: 3,
+            contentPadding:
+                const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+            hintStyle: TextStyles.body02.apply(color: Colors.grey),
+            hintText: hint,
+            border: const OutlineInputBorder(
+              gapPadding: 4,
             ),
+            focusedBorder: OutlineInputBorder(
+                gapPadding: 4, borderSide: BorderSide(color: Colors.black)),
+            enabledBorder: OutlineInputBorder(
+                gapPadding: 4, borderSide: BorderSide(color: Colors.grey)),
+            errorBorder: OutlineInputBorder(
+                gapPadding: 4, borderSide: BorderSide(color: Colors.red)),
+            disabledBorder: OutlineInputBorder(
+              gapPadding: 4,
+              borderSide: BorderSide(color: Colors.grey),
+            ),
+            suffixIconConstraints: const BoxConstraints(maxHeight: 24),
+            suffixIconColor: Colors.red,
           ),
-        ],
-      ),
+        ),
+        // Container(
+        //   decoration: BoxDecoration(
+        //     color: Colors.grey[200],
+        //     borderRadius: BorderRadius.circular(8),
+        //   ),
+        //   height: 50,
+        //   child: Row(
+        //     crossAxisAlignment: CrossAxisAlignment.center,
+        //     children: [
+        //       Container(
+        //         height: 50,
+        //         width: 100,
+        //         decoration: BoxDecoration(
+        //           color: Colors.amber,
+        //           borderRadius: BorderRadius.only(
+        //             topLeft: Radius.circular(8),
+        //             bottomLeft: Radius.circular(8),
+        //           ),
+        //         ),
+        //         padding: const EdgeInsets.symmetric(horizontal: 12),
+        //         child: Center(child: prefix),
+        //       ),
+        //       Expanded(
+        //         child: TextField(
+        //           keyboardType: TextInputType.number,
+        //           controller: controller,
+        //           onChanged: onChanged,
+        //           decoration: InputDecoration(
+        //             border: InputBorder.none,
+        //             contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        //           ),
+        //         ),
+        //       ),
+        //     ],
+        //   ),
+        // ),
+      ],
     );
   }
 }

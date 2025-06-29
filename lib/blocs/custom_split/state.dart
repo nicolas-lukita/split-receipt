@@ -9,30 +9,35 @@ part 'state.g.dart';
 class CustomSplitState extends Equatable {
   final BlocState? blocState;
   final List<Transaction> transactions;
+  final int numberOfPeople;
   final List<Person> listOfPeople;
 
   const CustomSplitState(
-      {required this.transactions, required this.listOfPeople, this.blocState});
+      {required this.transactions,
+      required this.listOfPeople,
+      this.blocState,
+      required this.numberOfPeople});
 
   factory CustomSplitState.fromJson(Map<String, dynamic> json) =>
       _$CustomSplitStateFromJson(json);
 
   Map<String, dynamic> toJson() => _$CustomSplitStateToJson(this);
 
-  copyWith({
-    BlocState? blocState,
-    List<Transaction>? transactions,
-    List<Person>? listOfPeople,
-  }) {
+  copyWith(
+      {BlocState? blocState,
+      List<Transaction>? transactions,
+      List<Person>? listOfPeople,
+      int? numberOfPeople}) {
     return CustomSplitState(
       blocState: blocState ?? this.blocState,
+      numberOfPeople: numberOfPeople ?? this.numberOfPeople,
       transactions: transactions ?? this.transactions,
       listOfPeople: listOfPeople ?? this.listOfPeople,
     );
   }
 
   @override
-  List<Object?> get props => [transactions, listOfPeople];
+  List<Object?> get props => [transactions, listOfPeople, numberOfPeople];
 
   bool get isLoading => blocState?.status == BlocStatus.isLoading;
 

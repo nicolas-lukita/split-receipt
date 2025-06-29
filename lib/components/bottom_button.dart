@@ -24,8 +24,7 @@ class BottomButton extends StatelessWidget {
               ? null
               : Border(top: BorderSide(color: Colors.grey, width: 1)),
         ),
-        padding:
-            const EdgeInsets.only(top: 16, left: 16, right: 16, bottom: 40),
+        padding: const EdgeInsets.all(16),
         child: Column(children: [
           content ?? const SizedBox(),
           ElevatedButton(onPressed: onPressed, child: Text(title))

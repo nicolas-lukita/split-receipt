@@ -48,6 +48,13 @@ class _TransactionsPageState extends State<TransactionsPage> {
     });
   }
 
+  _onPressClear() {
+    setState(() {
+      transactionAmountController.clear();
+      transactionNameController.clear();
+    });
+  }
+
   _onPressAddTransaction() {
     // TODO: add validator here
     if (splitType == null) return;
@@ -104,125 +111,90 @@ class _TransactionsPageState extends State<TransactionsPage> {
         child: Column(
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: [
-                  Text("Transactions"),
-                  TransactionTextfield(
-                    prefix: Text("Name"),
-                    controller: transactionNameController,
-                    onChanged: _onChangeTransactionName,
-                  ),
-                  const SizedBox(height: 8),
-                  TransactionTextfield(
-                    prefix: Text("\$"),
-                    controller: transactionAmountController,
-                    onChanged: _onChangeTransactionAmount,
-                  ),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                      onPressed: _onPressAddTransaction,
-                      child: Text("Add Transaction")),
-                  const SizedBox(height: 16),
-                  if (splitType == SplitType.equal)
-                    BlocBuilder<equal_split.EqualSplitBloc, EqualSplitState>(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: [
+                Text("Transactions"),
+                TransactionTextfield(
+                  title: "Transaction Name",
+                  prefix: Text("Name"),
+                  controller: transactionNameController,
+                  onChanged: _onChangeTransactionName,
+                ),
+                const SizedBox(height: 8),
+                TransactionTextfield(
+                  title: "Amount",
+                  prefix: Text("\$"),
+                  controller: transactionAmountController,
+                  onChanged: _onChangeTransactionAmount,
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                    onPressed: _onPressAddTransaction,
+                    child: Text("Add Transaction")),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                    onPressed: _onPressClear,
+                    child: Text(
+                      "Clear",
+                      style: TextStyle(color: Colors.black),
+                    )),
+                const SizedBox(height: 16),
+                if (splitType == SplitType.equal)
+                  Expanded(
+                    child: BlocBuilder<equal_split.EqualSplitBloc,
+                        EqualSplitState>(
                       builder: (context, state) {
-                        return SingleChildScrollView(
-                          child: Column(
-                            children: state.transactions.map((transaction) {
-                              return TransactionItem(
-                                transaction: transaction,
-                                onRemoveTransaction: _onRemoveTransaction,
-                              );
-                            }).toList(),
+                        return Container(
+                          width: double.infinity,
+                          padding: EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                              color: Colors.blueGrey.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(4)),
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: state.transactions.map((transaction) {
+                                return TransactionItem(
+                                  transaction: transaction,
+                                  onRemoveTransaction: _onRemoveTransaction,
+                                );
+                              }).toList(),
+                            ),
                           ),
                         );
                       },
                     ),
-                  if (splitType == SplitType.custom)
-                    BlocBuilder<custom_split.CustomSplitBloc, CustomSplitState>(
+                  ),
+                if (splitType == SplitType.custom)
+                  Expanded(
+                    child: BlocBuilder<custom_split.CustomSplitBloc,
+                        CustomSplitState>(
                       builder: (context, state) {
-                        return SingleChildScrollView(
-                          child: Column(
-                            children: state.transactions.map((transaction) {
-                              return TransactionItem(
-                                transaction: transaction,
-                                onRemoveTransaction: _onRemoveTransaction,
-                              );
-                            }).toList(),
+                        return Container(
+                          width: double.infinity,
+                          padding: EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                              color: Colors.blueGrey.withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(4)),
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: state.transactions.map((transaction) {
+                                return TransactionItem(
+                                  transaction: transaction,
+                                  onRemoveTransaction: _onRemoveTransaction,
+                                );
+                              }).toList(),
+                            ),
                           ),
                         );
                       },
-                    )
-                ],
-              ),
+                    ),
+                  )
+              ],
             ),
           ),
         ),
-        // Padding(
-        //   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        //   child: Column(
-        //     children: [
-        //       const Text("Add Tip"),
-        //       Row(
-        //         children: [
-        //           Container(
-        //             height: 50,
-        //             width: 50,
-        //             padding: EdgeInsets.all(8),
-        //             decoration: BoxDecoration(
-        //               color: Colors.amber,
-        //               borderRadius: BorderRadius.circular(100),
-        //             ),
-        //             child: Center(child: Text("\$5")),
-        //           ),
-        //           Container(
-        //             height: 50,
-        //             width: 50,
-        //             padding: EdgeInsets.all(8),
-        //             decoration: BoxDecoration(
-        //               color: Colors.amber,
-        //               borderRadius: BorderRadius.circular(100),
-        //             ),
-        //             child: Center(child: Text("\$5")),
-        //           ),
-        //           Container(
-        //             height: 50,
-        //             width: 50,
-        //             padding: EdgeInsets.all(8),
-        //             decoration: BoxDecoration(
-        //               color: Colors.amber,
-        //               borderRadius: BorderRadius.circular(100),
-        //             ),
-        //             child: Center(child: Text("\$5")),
-        //           ),
-        //           Container(
-        //             height: 50,
-        //             width: 50,
-        //             padding: EdgeInsets.all(8),
-        //             decoration: BoxDecoration(
-        //               color: Colors.amber,
-        //               borderRadius: BorderRadius.circular(100),
-        //             ),
-        //             child: Center(child: Text("\$5")),
-        //           ),
-        //           Container(
-        //             height: 50,
-        //             width: 50,
-        //             padding: EdgeInsets.all(8),
-        //             decoration: BoxDecoration(
-        //               color: Colors.amber,
-        //               borderRadius: BorderRadius.circular(100),
-        //             ),
-        //             child: Center(child: Text("\$5")),
-        //           ),
-        //         ],
-        //       )
-        //     ],
-        //   ),
-        // ),
         BottomButton(
           title: "Continue",
           onPressed: _onPressContinue,

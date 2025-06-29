@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:split_receipt/blocs/equal_split/bloc.dart';
+import 'package:split_receipt/blocs/custom_split/bloc.dart'
+    as custom_split_bloc;
+import 'package:split_receipt/blocs/equal_split/bloc.dart' as equal_split_bloc;
+import 'package:split_receipt/blocs/setting/bloc.dart';
+import 'package:split_receipt/blocs/setting/state.dart';
 import 'package:split_receipt/components/bottom_button.dart';
 import 'package:split_receipt/components/page_container.dart';
+import 'package:split_receipt/pages/assignment_page/assignment_page.dart';
 import 'package:split_receipt/pages/result_page/result_page.dart';
 
 class NumPeoplePage extends StatefulWidget {
@@ -41,9 +46,19 @@ class _NumPeoplePageState extends State<NumPeoplePage> {
 
   _onPressContinue() {
     context
-        .read<EqualSplitBloc>()
-        .add(UpdateNumberOfPeople(numberOfPeople: noOfPeople));
-    context.push(ResultPage.path);
+        .read<equal_split_bloc.EqualSplitBloc>()
+        .add(equal_split_bloc.UpdateNumberOfPeople(numberOfPeople: noOfPeople));
+    context.read<custom_split_bloc.CustomSplitBloc>().add(
+        custom_split_bloc.UpdateNumberOfPeople(numberOfPeople: noOfPeople));
+
+    final isEqualSplit =
+        context.read<SettingBloc>().state.splitType == SplitType.equal;
+    if (isEqualSplit) {
+      context.push(ResultPage.path);
+    } else {
+      context.push(AssignmentPage.path,
+          extra: AssignmentPageProps(personNo: 0));
+    }
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:split_receipt/pages/assignment_page/assignment_page.dart';
 import 'package:split_receipt/pages/home/home_page.dart';
 import 'package:split_receipt/pages/num_people/num_people_page.dart';
 import 'package:split_receipt/pages/result_page/result_page.dart';
@@ -16,6 +17,7 @@ final mainRoutes = [
   TransactionsPage.route,
   NumPeoplePage.route,
   ResultPage.route,
+  AssignmentPage.route,
 ];
 
 GoRouter mainRouter() {

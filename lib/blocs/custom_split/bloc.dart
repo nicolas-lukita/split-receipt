@@ -8,11 +8,18 @@ part 'event.dart';
 
 class CustomSplitBloc extends HydratedBloc<CustomSplitEvent, CustomSplitState> {
   CustomSplitBloc()
-      : super(const CustomSplitState(transactions: [], listOfPeople: [])) {
+      : super(const CustomSplitState(
+            transactions: [], listOfPeople: [], numberOfPeople: 0)) {
     on<AddTransaction>(_onAddTransaction);
     on<RemoveTransaction>(_onRemoveTransaction);
     on<UpdateListOfPeople>(_onUpdateListOfPeople);
     on<ClearCustomSplitState>(_onClearCustomSplitState);
+    on<UpdateNumberOfPeople>(_onUpdateNumberOfPeople);
+  }
+
+  void _onUpdateNumberOfPeople(
+      UpdateNumberOfPeople event, Emitter<CustomSplitState> emit) {
+    emit(state.copyWith(numberOfPeople: event.numberOfPeople));
   }
 
   void _onAddTransaction(AddTransaction event, Emitter<CustomSplitState> emit) {
@@ -35,7 +42,8 @@ class CustomSplitBloc extends HydratedBloc<CustomSplitEvent, CustomSplitState> {
 
   void _onClearCustomSplitState(
       ClearCustomSplitState event, Emitter<CustomSplitState> emit) {
-    emit(const CustomSplitState(transactions: [], listOfPeople: []));
+    emit(const CustomSplitState(
+        transactions: [], listOfPeople: [], numberOfPeople: 0));
   }
 
   @override

@@ -17,12 +17,14 @@ CustomSplitState _$CustomSplitStateFromJson(Map<String, dynamic> json) =>
       blocState: json['blocState'] == null
           ? null
           : BlocState.fromJson(json['blocState'] as Map<String, dynamic>),
+      numberOfPeople: (json['numberOfPeople'] as num).toInt(),
     );
 
 Map<String, dynamic> _$CustomSplitStateToJson(CustomSplitState instance) =>
     <String, dynamic>{
       'blocState': instance.blocState,
       'transactions': instance.transactions,
+      'numberOfPeople': instance.numberOfPeople,
       'listOfPeople': instance.listOfPeople,
     };
 
