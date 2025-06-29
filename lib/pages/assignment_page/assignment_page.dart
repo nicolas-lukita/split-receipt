@@ -124,8 +124,11 @@ class _AssignmentPageState extends State<AssignmentPage> {
                         Expanded(
                           child: TextField(
                             controller: personNameController,
-                            decoration: const InputDecoration(
-                              hintText: "Enter name",
+                            decoration: InputDecoration(
+                              hintText: "Person ${widget.props.personNo + 1}",
+                              hintStyle: TextStyle(
+                                color: Colors.black.withOpacity(0.5),
+                              ),
                               border: InputBorder.none,
                             ),
                             style: const TextStyle(
