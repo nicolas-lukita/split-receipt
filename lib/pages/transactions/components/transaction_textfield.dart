@@ -8,11 +8,13 @@ class TransactionTextfield extends StatelessWidget {
       required this.controller,
       required this.onChanged,
       this.title,
-      this.hint});
+      this.hint,
+      required this.keyboardType});
   final Widget prefix;
   final String? title;
   final String? hint;
   final TextEditingController controller;
+  final TextInputType keyboardType;
   final Function(String) onChanged;
 
   @override
@@ -30,7 +32,7 @@ class TransactionTextfield extends StatelessWidget {
         ),
         TextFormField(
           controller: controller,
-          keyboardType: TextInputType.number,
+          keyboardType: keyboardType,
           onChanged: onChanged,
           autovalidateMode: AutovalidateMode.onUserInteraction,
           decoration: InputDecoration(
