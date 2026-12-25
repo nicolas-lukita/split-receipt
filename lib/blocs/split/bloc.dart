@@ -14,7 +14,12 @@ part 'event.dart';
 class SplitBloc extends HydratedBloc<SplitEvent, Bill> {
   SplitBloc() : super(_emptyBill(SplitMode.equal, Currency.usd)) {
     on<SplitStarted>((event, emit) {
-      emit(_emptyBill(event.mode, state.currency));
+      final bill = _emptyBill(event.mode, state.currency);
+      final people = [
+        for (final person in event.people)
+          Person(id: newId(), name: person.name),
+      ];
+      emit(people.isEmpty ? bill : bill.copyWith(people: people));
     });
     on<ItemAdded>(_onItemAdded);
     on<ItemUpdated>(_onItemUpdated);

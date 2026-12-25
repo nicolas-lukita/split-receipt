@@ -8,13 +8,16 @@ sealed class SplitEvent extends Equatable {
 }
 
 /// Discards the current bill and starts an empty one in the same currency.
+///
+/// The names of [people] are taken over, for a group that splits again.
 final class SplitStarted extends SplitEvent {
-  const SplitStarted(this.mode);
+  const SplitStarted(this.mode, {this.people = const []});
 
   final SplitMode mode;
+  final List<Person> people;
 
   @override
-  List<Object?> get props => [mode];
+  List<Object?> get props => [mode, people];
 }
 
 final class ItemAdded extends SplitEvent {
