@@ -47,6 +47,7 @@ class ItemsPage extends StatelessWidget {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       showDragHandle: true,
       builder: (context) => Padding(
         padding: EdgeInsets.fromLTRB(
