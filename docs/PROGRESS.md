@@ -18,8 +18,9 @@ From the overhaul request of 2026-12-25:
 
 ## Status
 
-Last updated: 2026-12-25. Built and tested on local branches; PRs not opened
-yet. Merge them in this order:
+Last updated: 2026-12-25. The PRs are open, each based on the one
+before; the number is also the PR number. Merge them in this order, with merge
+commits:
 
 | # | Branch | Content |
 | --- | --- | --- |
@@ -34,13 +35,13 @@ yet. Merge them in this order:
 | 9 | `docs/project-reference` | These documents |
 | 10 | `fix/sheet-safe-area` | Sheets keep to the safe area, neutral bill name |
 
-Checked on 2026-12-25: 87 unit and widget tests; the integration test on iOS
+Checked on 2026-12-25: 88 unit and widget tests; the integration test on iOS
 27.2 and Android 16 (Android before a last fix to chip colors); a signed
 Android bundle and an unsigned iOS release build.
 
 ## Open
 
-- [ ] Open and merge the PRs
+- [ ] Merge the PRs
 - [ ] Set the signing and Play secrets ([RELEASING.md](RELEASING.md))
 - [ ] Confirm that version code 4 is still free in Play Console
 - [ ] See both GitHub workflows pass; they have not run yet
