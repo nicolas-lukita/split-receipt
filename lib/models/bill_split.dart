@@ -16,9 +16,9 @@ class BillSplit extends Equatable {
   }
 
   factory BillSplit._equal(Bill bill) {
-    final amounts = splitEvenly(bill.subtotal, bill.people.length);
+    final amounts = splitEvenly(bill.total, bill.people.length);
     return BillSplit(
-      total: bill.subtotal,
+      total: bill.total,
       shares: [
         for (final (index, person) in bill.people.indexed)
           PersonShare(person: person, total: amounts[index]),
@@ -49,14 +49,22 @@ class BillSplit extends Equatable {
       }
     }
 
+    // Whoever ordered more also pays more of the tax and tip.
+    final subtotals = [
+      for (final person in bill.people)
+        lines[person.id]!.fold(0, (sum, line) => sum + line.amount),
+    ];
+    final extras = allocate(bill.total - bill.subtotal, subtotals);
+
     return BillSplit(
-      total: bill.subtotal,
+      total: bill.total,
       shares: [
-        for (final person in bill.people)
+        for (final (index, person) in bill.people.indexed)
           PersonShare(
             person: person,
             lines: lines[person.id]!,
-            total: lines[person.id]!.fold(0, (sum, line) => sum + line.amount),
+            extras: extras[index],
+            total: subtotals[index] + extras[index],
           ),
       ],
     );
@@ -74,6 +82,7 @@ class PersonShare extends Equatable {
     required this.person,
     required this.total,
     this.lines = const [],
+    this.extras = 0,
   });
 
   final Person person;
@@ -82,8 +91,12 @@ class PersonShare extends Equatable {
   /// The items this person shared. Empty when the bill is split equally.
   final List<ShareLine> lines;
 
+  /// This person's part of the discount, service, tax and tip together.
+  /// Always 0 when the bill is split equally.
+  final int extras;
+
   @override
-  List<Object?> get props => [person, total, lines];
+  List<Object?> get props => [person, total, lines, extras];
 }
 
 class ShareLine extends Equatable {

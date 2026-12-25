@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:split_receipt/models/bill_extras.dart';
 import 'package:split_receipt/models/bill_item.dart';
 import 'package:split_receipt/models/currency.dart';
 import 'package:split_receipt/models/person.dart';
@@ -19,10 +20,12 @@ class Bill extends Equatable {
   const Bill({
     required this.id,
     required this.createdAt,
+    this.title = '',
     this.mode = SplitMode.equal,
     this.currency = Currency.usd,
     this.items = const [],
     this.people = const [],
+    this.extras = const BillExtras(),
   });
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
@@ -32,12 +35,21 @@ class Bill extends Equatable {
 
   final String id;
   final DateTime createdAt;
+
+  /// Where or what the bill was for. May be empty.
+  final String title;
   final SplitMode mode;
   final Currency currency;
   final List<BillItem> items;
   final List<Person> people;
+  final BillExtras extras;
 
   int get subtotal => items.fold(0, (sum, item) => sum + item.amount);
+
+  List<Adjustment> get adjustments => extras.adjustmentsFor(subtotal);
+
+  int get total =>
+      adjustments.fold(subtotal, (sum, adjustment) => sum + adjustment.amount);
 
   List<BillItem> get unassignedItems =>
       items.where((item) => item.sharedBy.isEmpty).toList();
@@ -51,21 +63,34 @@ class Bill extends Equatable {
   Map<String, dynamic> toJson() => _$BillToJson(this);
 
   Bill copyWith({
+    String? title,
     SplitMode? mode,
     Currency? currency,
     List<BillItem>? items,
     List<Person>? people,
+    BillExtras? extras,
   }) {
     return Bill(
       id: id,
       createdAt: createdAt,
+      title: title ?? this.title,
       mode: mode ?? this.mode,
       currency: currency ?? this.currency,
       items: items ?? this.items,
       people: people ?? this.people,
+      extras: extras ?? this.extras,
     );
   }
 
   @override
-  List<Object?> get props => [id, createdAt, mode, currency, items, people];
+  List<Object?> get props => [
+    id,
+    createdAt,
+    title,
+    mode,
+    currency,
+    items,
+    people,
+    extras,
+  ];
 }

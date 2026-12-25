@@ -53,4 +53,14 @@ int? parseMoney(String input, Currency currency) {
   return amount > 0 ? amount : null;
 }
 
+/// Converts [amount] when the currency of a bill changes, so that 12.50 stays
+/// 12.50, rounded when [to] has fewer decimals. This is not an exchange rate.
+int rescaleAmount(int amount, {required Currency from, required Currency to}) {
+  final scaled =
+      amount *
+      _minorPerMajor(to.decimalDigits) /
+      _minorPerMajor(from.decimalDigits);
+  return scaled.round();
+}
+
 int _minorPerMajor(int digits) => math.pow(10, digits).toInt();
