@@ -71,8 +71,13 @@ ThemeData buildTheme(AppTheme theme, UiStyle style, Brightness brightness) {
     ),
     chipTheme: ChipThemeData(
       showCheckmark: false,
-      backgroundColor: Colors.transparent,
-      selectedColor: palette.accent,
+      // Not backgroundColor and selectedColor: with those, a chip flashes in
+      // the secondary color while it is being selected.
+      color: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? palette.accent
+            : palette.accent.withValues(alpha: 0),
+      ),
       side: WidgetStateBorderSide.resolveWith(
         (states) => BorderSide(
           color: states.contains(WidgetState.selected)
