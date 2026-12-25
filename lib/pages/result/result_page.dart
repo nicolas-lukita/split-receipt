@@ -3,11 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:split_receipt/blocs/split/bloc.dart';
 import 'package:split_receipt/components/app_page.dart';
-import 'package:split_receipt/components/total_bar.dart';
+import 'package:split_receipt/components/receipt/receipt.dart';
+import 'package:split_receipt/components/receipt/receipt_printer.dart';
 import 'package:split_receipt/models/bill.dart';
-import 'package:split_receipt/models/bill_split.dart';
 import 'package:split_receipt/pages/home/home_page.dart';
-import 'package:split_receipt/pages/result/components/share_card.dart';
 
 class ResultPage extends StatelessWidget {
   const ResultPage({super.key});
@@ -20,27 +19,35 @@ class ResultPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SplitBloc, Bill>(
-      builder: (context, bill) {
-        final shares = BillSplit.of(bill).shares;
+    final bill = context.watch<SplitBloc>().state;
 
-        return AppPage(
-          title: 'Receipt',
-          bottom: TotalBar(
-            bill: bill,
-            actionLabel: 'Done',
-            onAction: () => context.go(HomePage.path),
-          ),
-          slivers: [
-            SliverList.separated(
-              itemCount: shares.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 12),
-              itemBuilder: (context, index) =>
-                  ShareCard(bill: bill, share: shares[index]),
+    return Scaffold(
+      appBar: AppBar(title: const Text('Receipt')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: AppPage.maxContentWidth,
             ),
-          ],
-        );
-      },
+            child: ReceiptPrinter(
+              lineCount: _lineCount(bill),
+              receipt: Receipt(bill: bill),
+              bottom: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                child: FilledButton(
+                  onPressed: () => context.go(HomePage.path),
+                  child: const Text('Done'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
+  }
+
+  int _lineCount(Bill bill) {
+    final shares = bill.items.fold(0, (sum, i) => sum + i.sharedBy.length);
+    return 12 + bill.items.length + bill.people.length + shares;
   }
 }
