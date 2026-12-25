@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:split_receipt/blocs/split/bloc.dart';
 import 'package:split_receipt/components/app_page.dart';
 import 'package:split_receipt/models/bill.dart';
+import 'package:split_receipt/pages/appearance/appearance_page.dart';
 import 'package:split_receipt/pages/home/components/split_mode_card.dart';
 import 'package:split_receipt/pages/items/items_page.dart';
 
@@ -24,6 +25,13 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppPage(
+      actions: [
+        IconButton(
+          tooltip: 'Appearance',
+          onPressed: () => context.push(AppearancePage.path),
+          icon: const Icon(Icons.palette_outlined),
+        ),
+      ],
       slivers: [
         SliverList.list(
           children: [
