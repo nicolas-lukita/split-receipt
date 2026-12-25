@@ -69,4 +69,4 @@ Newest first. Add a dated entry for every change.
 - **Fixed:** removing an item in custom mode did nothing; an incomplete price
   threw an exception; shares could differ from the total; `Assets/` did not
   match its lowercase references on Linux; chips flashed in the wrong color
-  while being selected
+  while being selected; running on iOS left changes to the pod lockfile
