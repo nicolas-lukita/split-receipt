@@ -1,0 +1,72 @@
+# Progress
+
+The plan, its status and the change log. Update this file with every change.
+
+## Goals
+
+From the overhaul request of 2026-12-25:
+
+1. Support current Android and iOS
+2. Improve the code quality
+3. Deploy to Google Play automatically
+4. Offer several themes and UI styles to choose from
+5. Make the result look and move like a real paper receipt
+6. Add useful features, such as a history
+7. Follow best practices, with bloc for global state
+8. Deliver stacked PRs with clean commits
+9. Test on simulators
+
+## Status
+
+Last updated: 2026-12-25. Built and tested on local branches; PRs not opened
+yet. Merge them in this order:
+
+| # | Branch | Content |
+| --- | --- | --- |
+| 1 | `chore/platform-upgrade` | Flutter 3.50.4, AGP 9, iOS scene life cycle, signing outside the repo |
+| 2 | `refactor/architecture` | One bloc, exact amounts, rebuilt pages, tests |
+| 3 | `feat/themes` | Five themes, four styles, appearance page |
+| 4 | `feat/paper-receipt` | Paper receipt with printing animation |
+| 5 | `feat/bill-details` | Currency, discount, service charge, tax, tip |
+| 6 | `feat/history` | History, payments, drafts, split again |
+| 7 | `feat/share-receipt` | Share as picture and text |
+| 8 | `ci/play-store-deploy` | CI, Play deploy, integration test |
+| 9 | `docs/project-reference` | These documents |
+
+Checked on 2026-12-25: 87 unit and widget tests; the integration test on iOS
+27.2 and Android 16 (Android before a last fix to chip colors); a signed
+Android bundle and an unsigned iOS release build.
+
+## Open
+
+- [ ] Open and merge the PRs
+- [ ] Set the signing and Play secrets ([RELEASING.md](RELEASING.md))
+- [ ] Confirm that version code 4 is still free in Play Console
+- [ ] See both GitHub workflows pass; they have not run yet
+- [ ] Choose the default theme and style; Thermal with Ticket for now
+
+### Ideas, not planned
+
+- Scan a paper receipt with the camera
+- Item quantities
+- Uneven shares, such as two thirds of a bottle
+- Translations; all text is English and inline
+- Automatic iOS deploys
+
+## Change log
+
+Newest first. Add a dated entry for every change.
+
+### 2026-12-25: overhaul, 0.1.0+4
+
+- **Added:** themes and styles, paper receipt and animation, currencies,
+  discount, service charge, tax, tip, history, payments, drafts, split again,
+  sharing, CI, Play deploys, integration test, documentation
+- **Changed:** Flutter 3.50.4 and current packages; iOS 15 is the minimum;
+  people are named on one page and items assigned on another; saved data moved
+  from the temporary to the application support directory. Bills in progress
+  from 0.0.3 are not carried over.
+- **Fixed:** removing an item in custom mode did nothing; an incomplete price
+  threw an exception; shares could differ from the total; `Assets/` did not
+  match its lowercase references on Linux; chips flashed in the wrong color
+  while being selected
