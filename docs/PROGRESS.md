@@ -32,6 +32,7 @@ yet. Merge them in this order:
 | 7 | `feat/share-receipt` | Share as picture and text |
 | 8 | `ci/play-store-deploy` | CI, Play deploy, integration test |
 | 9 | `docs/project-reference` | These documents |
+| 10 | `fix/sheet-safe-area` | Sheets keep to the safe area, neutral bill name |
 
 Checked on 2026-12-25: 87 unit and widget tests; the integration test on iOS
 27.2 and Android 16 (Android before a last fix to chip colors); a signed
@@ -56,6 +57,13 @@ Android bundle and an unsigned iOS release build.
 ## Change log
 
 Newest first. Add a dated entry for every change.
+
+### 2026-12-25: safe area and bill name
+
+- **Fixed:** the sheet for editing an item filled the screen and ran under the
+  status bar. It now fits its content, and all sheets keep to the safe area.
+- **Changed:** "Name of the place" is now "Bill name", since a bill can be for
+  anything
 
 ### 2026-12-25: overhaul, 0.1.0+4
 
