@@ -27,7 +27,7 @@ class TotalBar extends StatelessWidget {
           children: [
             Text('Total', style: textTheme.bodyLarge),
             Text(
-              formatMoney(bill.subtotal, bill.currency),
+              formatMoney(bill.total, bill.currency),
               style: textTheme.titleLarge,
             ),
           ],

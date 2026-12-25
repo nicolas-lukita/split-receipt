@@ -3,7 +3,9 @@ import 'package:intl/intl.dart';
 import 'package:split_receipt/components/receipt/receipt_barcode.dart';
 import 'package:split_receipt/components/receipt/receipt_paper.dart';
 import 'package:split_receipt/helpers/money.dart';
+import 'package:split_receipt/helpers/rate.dart';
 import 'package:split_receipt/models/bill.dart';
+import 'package:split_receipt/models/bill_extras.dart';
 import 'package:split_receipt/models/bill_split.dart';
 
 /// A [Bill] printed as a paper receipt.
@@ -44,6 +46,7 @@ class Receipt extends StatelessWidget {
                 for (final item in bill.items)
                   _Line(item.name, _amount(item.amount)),
                 const _Rule(),
+                ..._adjustments(),
                 _total(split.total),
                 const _Rule(),
                 ..._shares(split),
@@ -65,13 +68,15 @@ class Receipt extends StatelessWidget {
   }
 
   Widget _header() {
+    final title = bill.title.trim();
     final date = DateFormat('d MMM yyyy  HH:mm', 'en_US');
 
     return Column(
       children: [
-        const Text(
-          'SPLIT BILLS',
-          style: TextStyle(
+        Text(
+          title.isEmpty ? 'SPLIT BILLS' : title.toUpperCase(),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
             fontSize: 26,
             height: 1.2,
             letterSpacing: 2,
@@ -86,6 +91,18 @@ class Receipt extends StatelessWidget {
         }, style: _faded),
       ],
     );
+  }
+
+  Iterable<Widget> _adjustments() sync* {
+    if (bill.adjustments.isEmpty) return;
+    yield _Line('Subtotal', _amount(bill.subtotal));
+    for (final Adjustment(:kind, :amount, :rate) in bill.adjustments) {
+      final label = rate == null
+          ? kind.label
+          : '${kind.label} ${formatRate(rate)}%';
+      yield _Line(label, _amount(amount));
+    }
+    yield const SizedBox(height: 6);
   }
 
   Widget _total(int total) {
@@ -112,10 +129,23 @@ class Receipt extends StatelessWidget {
           style: _faded,
         );
       }
+      if (share.extras != 0) {
+        yield _Line('  $_extrasLabel', _amount(share.extras), style: _faded);
+      }
     }
   }
 
-  String _amount(int amount) => formatAmount(amount, bill.currency);
+  /// Names what is in a person's extras, such as "Tax, tip".
+  String get _extrasLabel {
+    final labels = bill.adjustments.map((a) => a.kind.label.toLowerCase());
+    final text = labels.join(', ');
+    return text[0].toUpperCase() + text.substring(1);
+  }
+
+  String _amount(int amount) {
+    final sign = amount < 0 ? '-' : '';
+    return '$sign${formatAmount(amount.abs(), bill.currency)}';
+  }
 }
 
 /// A label with an amount aligned to the right edge.

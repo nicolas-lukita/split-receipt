@@ -6,8 +6,8 @@ import 'package:split_receipt/components/app_page.dart';
 import 'package:split_receipt/components/total_bar.dart';
 import 'package:split_receipt/models/bill.dart';
 import 'package:split_receipt/pages/assign/assign_page.dart';
+import 'package:split_receipt/pages/details/details_page.dart';
 import 'package:split_receipt/pages/people/components/person_tile.dart';
-import 'package:split_receipt/pages/result/result_page.dart';
 
 class PeoplePage extends StatelessWidget {
   const PeoplePage({super.key});
@@ -30,9 +30,9 @@ class PeoplePage extends StatelessWidget {
           title: 'Who is paying?',
           bottom: TotalBar(
             bill: bill,
-            actionLabel: isByItem ? 'Assign items' : 'Print receipt',
+            actionLabel: isByItem ? 'Assign items' : 'Add details',
             onAction: () =>
-                context.push(isByItem ? AssignPage.path : ResultPage.path),
+                context.push(isByItem ? AssignPage.path : DetailsPage.path),
           ),
           slivers: [
             const SliverPadding(

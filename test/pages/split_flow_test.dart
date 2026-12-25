@@ -26,6 +26,7 @@ void main() {
     await tapText(tester, 'Split equally');
     await addItem(tester, 'Pizza', '25.01');
     await tapText(tester, 'Add people');
+    await tapText(tester, 'Add details');
     await tapText(tester, 'Print receipt');
 
     expect(find.text(r'$12.51'), findsOneWidget);
@@ -43,10 +44,31 @@ void main() {
     await tester.tap(find.text('Person 1').first);
     await tester.pumpAndSettle();
     await tapText(tester, 'Share the last item with everyone');
+    await tapText(tester, 'Add details');
     await tapText(tester, 'Print receipt');
 
     expect(find.text(r'$23.25'), findsOneWidget);
     expect(find.text(r'$3.25'), findsWidgets);
+  });
+
+  testWidgets('adds tax and prints the name of the place', (tester) async {
+    await tester.pumpWidget(const InitializerBuilder());
+    await tapText(tester, 'Split equally');
+    await addItem(tester, 'Pizza', '20');
+    await tapText(tester, 'Add people');
+    await tapText(tester, 'Add details');
+
+    await tester.enterText(find.byType(TextField).first, 'Luigi');
+    final tax = find.widgetWithText(TextFormField, 'Tax %');
+    await tester.enterText(tax, '1.2.3');
+    await tester.pump();
+    expect(find.text('Check this'), findsOneWidget);
+    await tester.enterText(tax, '10');
+    await tapText(tester, 'Print receipt');
+
+    expect(find.text('LUIGI'), findsOneWidget);
+    expect(find.text('Tax 10%'), findsOneWidget);
+    expect(find.text(r'$11.00'), findsNWidgets(2));
   });
 
   testWidgets('does not add an item without a valid price', (tester) async {

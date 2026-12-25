@@ -48,6 +48,10 @@ class ResultPage extends StatelessWidget {
 
   int _lineCount(Bill bill) {
     final shares = bill.items.fold(0, (sum, i) => sum + i.sharedBy.length);
-    return 12 + bill.items.length + bill.people.length + shares;
+    return 14 +
+        bill.adjustments.length +
+        bill.items.length +
+        bill.people.length +
+        shares;
   }
 }
