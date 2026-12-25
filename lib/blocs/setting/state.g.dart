@@ -7,13 +7,11 @@ part of 'state.dart';
 // **************************************************************************
 
 SettingState _$SettingStateFromJson(Map<String, dynamic> json) => SettingState(
-      splitType: $enumDecodeNullable(_$SplitTypeEnumMap, json['splitType']),
-    );
+  splitType: $enumDecodeNullable(_$SplitTypeEnumMap, json['splitType']),
+);
 
 Map<String, dynamic> _$SettingStateToJson(SettingState instance) =>
-    <String, dynamic>{
-      'splitType': _$SplitTypeEnumMap[instance.splitType],
-    };
+    <String, dynamic>{'splitType': _$SplitTypeEnumMap[instance.splitType]};
 
 const _$SplitTypeEnumMap = {
   SplitType.equal: 'equal',
