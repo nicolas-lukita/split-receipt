@@ -1,7 +1,7 @@
 name: split_receipt
 description: Split a bill between friends and print the result as a paper receipt.
 publish_to: none
-version: 0.0.3+3
+version: 0.1.0+4
 
 environment:
   sdk: ^3.14.0
