@@ -1,16 +1,21 @@
 import 'package:equatable/equatable.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:split_receipt/helpers/id_generator.dart';
+import 'package:split_receipt/helpers/money.dart';
 import 'package:split_receipt/models/bill.dart';
+import 'package:split_receipt/models/bill_extras.dart';
 import 'package:split_receipt/models/bill_item.dart';
+import 'package:split_receipt/models/currency.dart';
 import 'package:split_receipt/models/person.dart';
 
 part 'event.dart';
 
 /// Holds the bill the user is working on, and keeps it across app restarts.
 class SplitBloc extends HydratedBloc<SplitEvent, Bill> {
-  SplitBloc() : super(_emptyBill(SplitMode.equal)) {
-    on<SplitStarted>((event, emit) => emit(_emptyBill(event.mode)));
+  SplitBloc() : super(_emptyBill(SplitMode.equal, Currency.usd)) {
+    on<SplitStarted>((event, emit) {
+      emit(_emptyBill(event.mode, state.currency));
+    });
     on<ItemAdded>(_onItemAdded);
     on<ItemUpdated>(_onItemUpdated);
     on<ItemRemoved>(_onItemRemoved);
@@ -18,15 +23,21 @@ class SplitBloc extends HydratedBloc<SplitEvent, Bill> {
     on<PersonAdded>(_onPersonAdded);
     on<PersonRenamed>(_onPersonRenamed);
     on<PersonRemoved>(_onPersonRemoved);
+    on<TitleChanged>((event, emit) => emit(state.copyWith(title: event.title)));
+    on<CurrencyChanged>(_onCurrencyChanged);
+    on<ExtrasChanged>(
+      (event, emit) => emit(state.copyWith(extras: event.extras)),
+    );
     on<ItemShareToggled>(_onItemShareToggled);
     on<UnassignedItemsShared>(_onUnassignedItemsShared);
   }
 
-  static Bill _emptyBill(SplitMode mode) {
+  static Bill _emptyBill(SplitMode mode, Currency currency) {
     return Bill(
       id: newId(),
       createdAt: DateTime.now(),
       mode: mode,
+      currency: currency,
       people: [for (var i = 0; i < Bill.minPeople; i++) Person(id: newId())],
     );
   }
@@ -98,6 +109,22 @@ class SplitBloc extends HydratedBloc<SplitEvent, Bill> {
                   .toList(),
             ),
         ],
+      ),
+    );
+  }
+
+  void _onCurrencyChanged(CurrencyChanged event, Emitter<Bill> emit) {
+    int rescale(int amount) =>
+        rescaleAmount(amount, from: state.currency, to: event.currency);
+
+    emit(
+      state.copyWith(
+        currency: event.currency,
+        items: [
+          for (final item in state.items)
+            item.copyWith(amount: rescale(item.amount)),
+        ],
+        extras: state.extras.copyWith(discount: rescale(state.extras.discount)),
       ),
     );
   }
