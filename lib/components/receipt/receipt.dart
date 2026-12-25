@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:split_receipt/components/receipt/receipt_barcode.dart';
 import 'package:split_receipt/components/receipt/receipt_paper.dart';
+import 'package:split_receipt/components/receipt/settled_stamp.dart';
 import 'package:split_receipt/helpers/money.dart';
 import 'package:split_receipt/helpers/rate.dart';
 import 'package:split_receipt/models/bill.dart';
@@ -54,11 +55,14 @@ class Receipt extends StatelessWidget {
                 const SizedBox(height: 14),
                 ReceiptBarcode(data: bill.id),
                 const SizedBox(height: 10),
-                const Text(
-                  'THANK YOU, COME AGAIN',
-                  textAlign: TextAlign.center,
-                  style: _faded,
-                ),
+                if (bill.isSettled)
+                  const Center(child: SettledStamp())
+                else
+                  const Text(
+                    'THANK YOU, COME AGAIN',
+                    textAlign: TextAlign.center,
+                    style: _faded,
+                  ),
               ],
             ),
           ),
@@ -116,8 +120,9 @@ class Receipt extends StatelessWidget {
   Iterable<Widget> _shares(BillSplit split) sync* {
     for (final (index, share) in split.shares.indexed) {
       if (index > 0 && share.lines.isNotEmpty) yield const SizedBox(height: 10);
+      final isPaid = bill.paidBy.contains(share.person.id);
       yield _Line(
-        bill.nameOf(share.person).toUpperCase(),
+        '${bill.nameOf(share.person).toUpperCase()}${isPaid ? ' - PAID' : ''}',
         formatMoney(share.total, bill.currency),
         style: _strong,
       );
