@@ -16,7 +16,7 @@ Assign only appears when splitting by item.
 | Items | `/items` | Adds, edits (tap) and removes items, with undo. Picks the currency. Needs at least one item to go on. |
 | People | `/people` | Sets 2 to 50 people. Names are optional; the fallback is "Person 2". |
 | Assign | `/assign` | Taps who shared each item. Going on requires every item to be assigned; one button shares the rest with everyone. |
-| Details | `/details` | Optional name of the place, discount, service charge, tax and tip. "Print receipt" saves the bill to the history. |
+| Details | `/details` | Optional bill name, discount, service charge, tax and tip. "Print receipt" saves the bill to the history. |
 | Receipt | `/receipts/:id` | Shares the receipt, checks off who has paid, or starts a new bill with the same people. `?print` plays the animation. |
 | Receipts | `/history` | Opens a saved receipt, or swipes left to delete it, with undo. |
 | Appearance | `/appearance` | Picks theme, style and light, dark or automatic mode. |

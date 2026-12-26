@@ -94,7 +94,7 @@ class _DetailsPageState extends State<DetailsPage> {
                   textCapitalization: TextCapitalization.words,
                   onChanged: (title) => _bloc.add(TitleChanged(title)),
                   decoration: const InputDecoration(
-                    labelText: 'Name of the place',
+                    labelText: 'Bill name',
                     counterText: '',
                   ),
                 ),

@@ -16,6 +16,7 @@ class CurrencyButton extends StatelessWidget {
     final picked = await showModalBottomSheet<Currency>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       showDragHandle: true,
       constraints: BoxConstraints(
         maxHeight: MediaQuery.sizeOf(context).height * 0.7,

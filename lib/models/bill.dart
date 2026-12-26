@@ -37,7 +37,7 @@ class Bill extends Equatable {
   final String id;
   final DateTime createdAt;
 
-  /// Where or what the bill was for. May be empty.
+  /// What the bill is for. May be empty.
   final String title;
   final SplitMode mode;
   final Currency currency;
