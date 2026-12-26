@@ -29,15 +29,15 @@ Map<String, dynamic> _$CustomSplitStateToJson(CustomSplitState instance) =>
     };
 
 Person _$PersonFromJson(Map<String, dynamic> json) => Person(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      transactions: (json['transactions'] as List<dynamic>)
-          .map((e) => Transaction.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+  id: json['id'] as String,
+  name: json['name'] as String,
+  transactions: (json['transactions'] as List<dynamic>)
+      .map((e) => Transaction.fromJson(e as Map<String, dynamic>))
+      .toList(),
+);
 
 Map<String, dynamic> _$PersonToJson(Person instance) => <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'transactions': instance.transactions,
-    };
+  'id': instance.id,
+  'name': instance.name,
+  'transactions': instance.transactions,
+};

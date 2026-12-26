@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:split_receipt/blocs/custom_split/bloc.dart';
 import 'package:split_receipt/blocs/equal_split/bloc.dart';

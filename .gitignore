@@ -33,6 +33,7 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+/coverage/
 
 # Symbolication related
 app.*.symbols
@@ -46,3 +47,5 @@ app.*.map.json
 /android/app/release
 
 hosting.*.cache
+# FVM
+.fvm/
