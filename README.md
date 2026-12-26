@@ -48,6 +48,14 @@ the user shares it.
 To add a theme or a style, add a value to `AppTheme` or `UiStyle`. The tests
 check its text contrast.
 
+## Documentation
+
+- [Specification](docs/SPEC.md): what the app does
+- [Architecture](docs/ARCHITECTURE.md): how it is built, and why
+- [Progress](docs/PROGRESS.md): plan, status and change log
+- [Agent instructions](AGENTS.md): for AI assistants, which must keep these
+  documents up to date
+
 ## Releasing
 
 See [docs/RELEASING.md](docs/RELEASING.md).
