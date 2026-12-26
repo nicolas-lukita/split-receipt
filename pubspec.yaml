@@ -1,7 +1,7 @@
 name: split_receipt
 description: Split a bill between friends and print the result as a paper receipt.
 publish_to: none
-version: 0.0.3+3
+version: 0.1.0+4
 
 environment:
   sdk: ^3.14.0
@@ -26,6 +26,8 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
   json_serializable: ^6.15.2
 
