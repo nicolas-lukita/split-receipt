@@ -1,6 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:split_receipt/blocs/settings/bloc.dart';
+import 'package:split_receipt/blocs/settings/state.dart';
 import 'package:split_receipt/router.dart';
-import 'package:split_receipt/theme.dart';
+import 'package:split_receipt/theme/build_theme.dart';
 
 class RouterInitializer extends StatefulWidget {
   const RouterInitializer({super.key});
@@ -20,10 +23,14 @@ class _RouterInitializerState extends State<RouterInitializer> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Split Bills',
-      theme: buildTheme(),
-      routerConfig: _router,
+    return BlocBuilder<SettingsBloc, SettingsState>(
+      builder: (context, settings) => MaterialApp.router(
+        title: 'Split Bills',
+        theme: buildTheme(settings.theme, settings.style, Brightness.light),
+        darkTheme: buildTheme(settings.theme, settings.style, Brightness.dark),
+        themeMode: settings.themeMode,
+        routerConfig: _router,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:split_receipt/pages/appearance/appearance_page.dart';
 import 'package:split_receipt/pages/assign/assign_page.dart';
 import 'package:split_receipt/pages/home/home_page.dart';
 import 'package:split_receipt/pages/items/items_page.dart';
@@ -14,6 +15,7 @@ GoRouter createRouter() {
       PeoplePage.route,
       AssignPage.route,
       ResultPage.route,
+      AppearancePage.route,
     ],
   );
 }
