@@ -10,9 +10,10 @@ import 'package:split_receipt/models/bill.dart';
 import 'package:split_receipt/pages/home/home_page.dart';
 import 'package:split_receipt/pages/items/items_page.dart';
 import 'package:split_receipt/pages/result/components/payments_sheet.dart';
+import 'package:split_receipt/pages/result/components/share_button.dart';
 
 /// The receipt of a bill from the history.
-class ResultPage extends StatelessWidget {
+class ResultPage extends StatefulWidget {
   const ResultPage({super.key, required this.billId, this.animate = false});
 
   static final route = GoRoute(
@@ -31,6 +32,13 @@ class ResultPage extends StatelessWidget {
   final String billId;
   final bool animate;
 
+  @override
+  State<ResultPage> createState() => _ResultPageState();
+}
+
+class _ResultPageState extends State<ResultPage> {
+  final _receiptKey = GlobalKey();
+
   void _splitAgain(BuildContext context, Bill bill) {
     context.read<SplitBloc>().add(SplitStarted(bill.mode, people: bill.people));
     context
@@ -40,7 +48,7 @@ class ResultPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bill = context.watch<HistoryBloc>().state.billById(billId);
+    final bill = context.watch<HistoryBloc>().state.billById(widget.billId);
     if (bill == null) {
       return const AppPage(
         title: 'Receipt',
@@ -57,6 +65,13 @@ class ResultPage extends StatelessWidget {
             onPressed: () => _splitAgain(context, bill),
             icon: const Icon(Icons.group_add_outlined),
           ),
+          TextButton(
+            onPressed: () => context.go(HomePage.path),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.onSurface,
+            ),
+            child: const Text('Done'),
+          ),
         ],
       ),
       body: SafeArea(
@@ -66,9 +81,12 @@ class ResultPage extends StatelessWidget {
               maxWidth: AppPage.maxContentWidth,
             ),
             child: ReceiptPrinter(
-              animate: animate,
+              animate: widget.animate,
               lineCount: _lineCount(bill),
-              receipt: Receipt(bill: bill),
+              receipt: RepaintBoundary(
+                key: _receiptKey,
+                child: Receipt(bill: bill),
+              ),
               bottom: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
                 child: Row(
@@ -76,15 +94,12 @@ class ResultPage extends StatelessWidget {
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () => PaymentsSheet.show(context, billId),
+                        onPressed: () => PaymentsSheet.show(context, bill.id),
                         child: const Text('Who paid?'),
                       ),
                     ),
                     Expanded(
-                      child: FilledButton(
-                        onPressed: () => context.go(HomePage.path),
-                        child: const Text('Done'),
-                      ),
+                      child: ShareButton(bill: bill, receiptKey: _receiptKey),
                     ),
                   ],
                 ),
