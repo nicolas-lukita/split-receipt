@@ -1,56 +1,54 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:split_receipt/blocs/custom_split/bloc.dart';
-import 'package:split_receipt/blocs/equal_split/bloc.dart';
-import 'package:split_receipt/blocs/setting/bloc.dart';
-import 'package:split_receipt/blocs/setting/state.dart';
-import 'package:split_receipt/components/page_container.dart';
-import 'package:split_receipt/pages/transactions/transactions_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:split_receipt/blocs/split/bloc.dart';
+import 'package:split_receipt/components/app_page.dart';
+import 'package:split_receipt/models/bill.dart';
+import 'package:split_receipt/pages/home/components/split_mode_card.dart';
+import 'package:split_receipt/pages/items/items_page.dart';
 
 class HomePage extends StatelessWidget {
-  static String path = '/home';
-  static GoRoute get route {
-    return GoRoute(
-      path: HomePage.path,
-      builder: (context, state) => const HomePage(),
-    );
-  }
-
   const HomePage({super.key});
+
+  static const path = '/home';
+  static final route = GoRoute(
+    path: path,
+    builder: (context, state) => const HomePage(),
+  );
+
+  void _start(BuildContext context, SplitMode mode) {
+    context.read<SplitBloc>().add(SplitStarted(mode));
+    context.push(ItemsPage.path);
+  }
 
   @override
   Widget build(BuildContext context) {
-    onPressEqualSplit() {
-      context.read<EqualSplitBloc>().add(ClearEqualSplitState());
-      context
-          .read<SettingBloc>()
-          .add(UpdateSplitType(splitType: SplitType.equal));
-      context.push(TransactionsPage.path);
-    }
-
-    onPressCustomSplit() {
-      context.read<CustomSplitBloc>().add(ClearCustomSplitState());
-      context
-          .read<SettingBloc>()
-          .add(UpdateSplitType(splitType: SplitType.custom));
-      context.push(TransactionsPage.path);
-    }
-
-    return PageContainer(
-        child: Center(
-            child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          ElevatedButton(
-              onPressed: onPressEqualSplit, child: Text("Equal Split")),
-          const SizedBox(height: 16),
-          ElevatedButton(
-              onPressed: onPressCustomSplit, child: Text("Custom Split"))
-        ],
-      ),
-    )));
+    return AppPage(
+      slivers: [
+        SliverList.list(
+          children: [
+            const SizedBox(height: 24),
+            Text(
+              'Split the bill',
+              style: Theme.of(context).textTheme.displaySmall,
+            ),
+            const SizedBox(height: 24),
+            SplitModeCard(
+              icon: Icons.groups_outlined,
+              title: 'Split equally',
+              description: 'Everyone pays the same amount.',
+              onTap: () => _start(context, SplitMode.equal),
+            ),
+            const SizedBox(height: 16),
+            SplitModeCard(
+              icon: Icons.checklist,
+              title: 'Split by item',
+              description: 'Everyone pays for what they had.',
+              onTap: () => _start(context, SplitMode.byItem),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }
