@@ -71,6 +71,62 @@ void main() {
     expect(find.text(r'$11.00'), findsNWidgets(2));
   });
 
+  testWidgets('keeps the receipt and tracks who has paid', (tester) async {
+    await tester.pumpWidget(const InitializerBuilder());
+    await tapText(tester, 'Split equally');
+    await addItem(tester, 'Pizza', '20');
+    await tapText(tester, 'Add people');
+    await tapText(tester, 'Add details');
+    await tapText(tester, 'Print receipt');
+    await tapText(tester, 'Done');
+
+    expect(find.text('0 of 2 paid'), findsOneWidget);
+    await tapText(tester, 'Pizza');
+    await tapText(tester, 'Who paid?');
+    await tapText(tester, 'Person 1');
+    await tapText(tester, 'Person 2');
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+    expect(find.text('SETTLED'), findsOneWidget);
+    await tapText(tester, 'Done');
+    expect(find.text('Settled'), findsOneWidget);
+
+    await tapText(tester, 'See all');
+    await tester.drag(find.text('Pizza'), const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Pizza'), findsNothing);
+    await tapText(tester, 'Undo');
+    expect(find.text('Pizza'), findsOneWidget);
+    expect(find.text('Settled'), findsOneWidget);
+  });
+
+  testWidgets('starts a new bill with the same people', (tester) async {
+    await tester.pumpWidget(const InitializerBuilder());
+    await tapText(tester, 'Split equally');
+    await addItem(tester, 'Pizza', '20');
+    await tapText(tester, 'Add people');
+    await tester.enterText(find.byType(TextField).first, 'Maya');
+    await tapText(tester, 'Add details');
+    await tapText(tester, 'Print receipt');
+    await tester.tap(find.byTooltip('New bill with these people'));
+    await tester.pumpAndSettle();
+
+    await addItem(tester, 'Coffee', '5');
+    await tapText(tester, 'Add people');
+    expect(find.text('Maya'), findsOneWidget);
+  });
+
+  testWidgets('offers to continue an unfinished bill', (tester) async {
+    await tester.pumpWidget(const InitializerBuilder());
+    await tapText(tester, 'Split by item');
+    await addItem(tester, 'Pizza', '20');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tapText(tester, 'Continue with Pizza');
+    expect(find.byTooltip('Remove Pizza'), findsOneWidget);
+  });
+
   testWidgets('does not add an item without a valid price', (tester) async {
     await tester.pumpWidget(const InitializerBuilder());
     await tapText(tester, 'Split equally');

@@ -26,6 +26,7 @@ class Bill extends Equatable {
     this.items = const [],
     this.people = const [],
     this.extras = const BillExtras(),
+    this.paidBy = const [],
   });
 
   factory Bill.fromJson(Map<String, dynamic> json) => _$BillFromJson(json);
@@ -44,6 +45,9 @@ class Bill extends Equatable {
   final List<Person> people;
   final BillExtras extras;
 
+  /// Ids of the people who have paid their share.
+  final List<String> paidBy;
+
   int get subtotal => items.fold(0, (sum, item) => sum + item.amount);
 
   List<Adjustment> get adjustments => extras.adjustmentsFor(subtotal);
@@ -53,6 +57,16 @@ class Bill extends Equatable {
 
   List<BillItem> get unassignedItems =>
       items.where((item) => item.sharedBy.isEmpty).toList();
+
+  bool get isSettled =>
+      people.isNotEmpty && people.every((p) => paidBy.contains(p.id));
+
+  /// The title, or what was ordered while there is none.
+  String get label {
+    final text = title.trim();
+    if (text.isNotEmpty) return text;
+    return items.isEmpty ? 'Bill' : items.map((item) => item.name).join(', ');
+  }
 
   /// The person's name, or "Person 2" while they have none.
   String nameOf(Person person) {
@@ -69,6 +83,7 @@ class Bill extends Equatable {
     List<BillItem>? items,
     List<Person>? people,
     BillExtras? extras,
+    List<String>? paidBy,
   }) {
     return Bill(
       id: id,
@@ -79,6 +94,7 @@ class Bill extends Equatable {
       items: items ?? this.items,
       people: people ?? this.people,
       extras: extras ?? this.extras,
+      paidBy: paidBy ?? this.paidBy,
     );
   }
 
@@ -92,5 +108,6 @@ class Bill extends Equatable {
     items,
     people,
     extras,
+    paidBy,
   ];
 }

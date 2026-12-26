@@ -16,6 +16,7 @@ class ReceiptPrinter extends StatefulWidget {
     required this.receipt,
     required this.lineCount,
     required this.bottom,
+    this.animate = true,
     this.onPrinted,
   });
 
@@ -27,6 +28,9 @@ class ReceiptPrinter extends StatefulWidget {
   /// Shown once the receipt has been torn off.
   final Widget bottom;
   final VoidCallback? onPrinted;
+
+  /// Whether to print the receipt, rather than show it right away.
+  final bool animate;
 
   @override
   State<ReceiptPrinter> createState() => _ReceiptPrinterState();
@@ -60,7 +64,7 @@ class _ReceiptPrinterState extends State<ReceiptPrinter>
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (!widget.animate || MediaQuery.disableAnimationsOf(context)) {
       _print.value = 1;
       _tear.value = 1;
       WidgetsBinding.instance.addPostFrameCallback((_) => _finish());
@@ -105,7 +109,7 @@ class _ReceiptPrinterState extends State<ReceiptPrinter>
   void _showFirstLine() {
     if (mounted && _scroll.hasClients && _scroll.position.maxScrollExtent > 0) {
       final top = _scroll.position.maxScrollExtent;
-      if (MediaQuery.disableAnimationsOf(context)) {
+      if (!widget.animate || MediaQuery.disableAnimationsOf(context)) {
         _scroll.jumpTo(top);
       } else {
         unawaited(

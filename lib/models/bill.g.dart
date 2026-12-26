@@ -27,6 +27,9 @@ Bill _$BillFromJson(Map<String, dynamic> json) => Bill(
   extras: json['extras'] == null
       ? const BillExtras()
       : BillExtras.fromJson(json['extras'] as Map<String, dynamic>),
+  paidBy:
+      (json['paidBy'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$BillToJson(Bill instance) => <String, dynamic>{
@@ -38,6 +41,7 @@ Map<String, dynamic> _$BillToJson(Bill instance) => <String, dynamic>{
   'items': instance.items.map((e) => e.toJson()).toList(),
   'people': instance.people.map((e) => e.toJson()).toList(),
   'extras': instance.extras.toJson(),
+  'paidBy': instance.paidBy,
 };
 
 const _$SplitModeEnumMap = {

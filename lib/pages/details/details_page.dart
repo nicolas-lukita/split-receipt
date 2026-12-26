@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:split_receipt/blocs/history/bloc.dart';
 import 'package:split_receipt/blocs/split/bloc.dart';
 import 'package:split_receipt/components/app_page.dart';
 import 'package:split_receipt/components/total_bar.dart';
@@ -51,6 +52,11 @@ class _DetailsPageState extends State<DetailsPage> {
     }
   }
 
+  void _print(Bill bill) {
+    context.read<HistoryBloc>().add(BillSaved(bill));
+    context.push(ResultPage.location(bill.id, print: true));
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SplitBloc, Bill>(
@@ -76,9 +82,7 @@ class _DetailsPageState extends State<DetailsPage> {
           bottom: TotalBar(
             bill: bill,
             actionLabel: 'Print receipt',
-            onAction: _invalid.isEmpty
-                ? () => context.push(ResultPage.path)
-                : null,
+            onAction: _invalid.isEmpty ? () => _print(bill) : null,
           ),
           slivers: [
             SliverList.list(
