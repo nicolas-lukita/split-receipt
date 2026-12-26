@@ -6,7 +6,7 @@ import 'package:split_receipt/components/app_page.dart';
 import 'package:split_receipt/components/total_bar.dart';
 import 'package:split_receipt/models/bill.dart';
 import 'package:split_receipt/pages/assign/components/assign_item_card.dart';
-import 'package:split_receipt/pages/result/result_page.dart';
+import 'package:split_receipt/pages/details/details_page.dart';
 
 class AssignPage extends StatelessWidget {
   const AssignPage({super.key});
@@ -29,11 +29,11 @@ class AssignPage extends StatelessWidget {
           title: 'Who had what?',
           bottom: TotalBar(
             bill: bill,
-            actionLabel: 'Print receipt',
-            // Printing with unclaimed items would leave part of the bill
+            actionLabel: 'Add details',
+            // Going on with unclaimed items would leave part of the bill
             // unpaid.
             onAction: unassigned == 0
-                ? () => context.push(ResultPage.path)
+                ? () => context.push(DetailsPage.path)
                 : null,
           ),
           slivers: [

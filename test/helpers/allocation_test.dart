@@ -24,4 +24,25 @@ void main() {
       expect(splitEvenly(100, 0), isEmpty);
     });
   });
+
+  group('allocate', () {
+    test('follows the weights', () {
+      expect(allocate(100, [3, 1, 0]), [75, 25, 0]);
+    });
+
+    test('gives left-over units to the largest remainders', () {
+      expect(allocate(10, [1, 2, 4]), [1, 3, 6]);
+    });
+
+    test('works for discounts and without weights', () {
+      expect(allocate(-100, [1, 2]), [-33, -67]);
+      expect(allocate(100, [0, 0]), [50, 50]);
+      expect(allocate(100, []), isEmpty);
+    });
+
+    test('does not overflow on large amounts', () {
+      const large = 99999999999;
+      expect(allocate(large, [large, large]).reduce((a, b) => a + b), large);
+    });
+  });
 }

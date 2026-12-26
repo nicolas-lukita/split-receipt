@@ -6,6 +6,7 @@ import 'package:split_receipt/components/app_page.dart';
 import 'package:split_receipt/components/total_bar.dart';
 import 'package:split_receipt/models/bill.dart';
 import 'package:split_receipt/models/bill_item.dart';
+import 'package:split_receipt/pages/items/components/currency_button.dart';
 import 'package:split_receipt/pages/items/components/item_form.dart';
 import 'package:split_receipt/pages/items/components/item_tile.dart';
 import 'package:split_receipt/pages/people/people_page.dart';
@@ -75,6 +76,13 @@ class ItemsPage extends StatelessWidget {
     return BlocBuilder<SplitBloc, Bill>(
       builder: (context, bill) => AppPage(
         title: 'What did you order?',
+        actions: [
+          CurrencyButton(
+            currency: bill.currency,
+            onSelected: (currency) =>
+                context.read<SplitBloc>().add(CurrencyChanged(currency)),
+          ),
+        ],
         bottom: TotalBar(
           bill: bill,
           actionLabel: 'Add people',

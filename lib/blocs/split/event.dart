@@ -7,7 +7,7 @@ sealed class SplitEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Discards the current bill and starts an empty one.
+/// Discards the current bill and starts an empty one in the same currency.
 final class SplitStarted extends SplitEvent {
   const SplitStarted(this.mode);
 
@@ -83,6 +83,33 @@ final class PersonRemoved extends SplitEvent {
 
   @override
   List<Object?> get props => [personId];
+}
+
+final class TitleChanged extends SplitEvent {
+  const TitleChanged(this.title);
+
+  final String title;
+
+  @override
+  List<Object?> get props => [title];
+}
+
+final class CurrencyChanged extends SplitEvent {
+  const CurrencyChanged(this.currency);
+
+  final Currency currency;
+
+  @override
+  List<Object?> get props => [currency];
+}
+
+final class ExtrasChanged extends SplitEvent {
+  const ExtrasChanged(this.extras);
+
+  final BillExtras extras;
+
+  @override
+  List<Object?> get props => [extras];
 }
 
 /// Adds the person to the item, or takes them off it.

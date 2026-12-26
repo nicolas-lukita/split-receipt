@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:split_receipt/blocs/split/bloc.dart';
 import 'package:split_receipt/models/bill.dart';
+import 'package:split_receipt/models/bill_extras.dart';
 import 'package:split_receipt/models/bill_item.dart';
+import 'package:split_receipt/models/currency.dart';
 import 'package:split_receipt/models/person.dart';
 
 import '../helpers/in_memory_storage.dart';
@@ -133,6 +135,21 @@ void main() {
       expect(bloc.state.items.first.sharedBy, ['a']);
       expect(bloc.state.items.last.sharedBy, ['a', 'b', 'c']);
     },
+  );
+
+  blocTest<SplitBloc, Bill>(
+    'changing the currency keeps the amounts as written',
+    build: SplitBloc.new,
+    seed: () => seed().copyWith(extras: const BillExtras(discount: 200)),
+    act: (bloc) => bloc
+      ..add(const CurrencyChanged(Currency.jpy))
+      ..add(const SplitStarted(SplitMode.equal)),
+    expect: () => [
+      isA<Bill>()
+          .having((bill) => bill.subtotal, 'subtotal', 15)
+          .having((bill) => bill.extras.discount, 'discount', 2),
+      isA<Bill>().having((bill) => bill.currency, 'currency', Currency.jpy),
+    ],
   );
 
   test('restores the bill after a restart', () async {

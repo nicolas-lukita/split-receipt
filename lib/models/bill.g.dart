@@ -9,6 +9,7 @@ part of 'bill.dart';
 Bill _$BillFromJson(Map<String, dynamic> json) => Bill(
   id: json['id'] as String,
   createdAt: DateTime.parse(json['createdAt'] as String),
+  title: json['title'] as String? ?? '',
   mode:
       $enumDecodeNullable(_$SplitModeEnumMap, json['mode']) ?? SplitMode.equal,
   currency:
@@ -23,15 +24,20 @@ Bill _$BillFromJson(Map<String, dynamic> json) => Bill(
           ?.map((e) => Person.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const [],
+  extras: json['extras'] == null
+      ? const BillExtras()
+      : BillExtras.fromJson(json['extras'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$BillToJson(Bill instance) => <String, dynamic>{
   'id': instance.id,
   'createdAt': instance.createdAt.toIso8601String(),
+  'title': instance.title,
   'mode': _$SplitModeEnumMap[instance.mode]!,
   'currency': _$CurrencyEnumMap[instance.currency]!,
   'items': instance.items.map((e) => e.toJson()).toList(),
   'people': instance.people.map((e) => e.toJson()).toList(),
+  'extras': instance.extras.toJson(),
 };
 
 const _$SplitModeEnumMap = {
