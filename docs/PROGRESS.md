@@ -19,9 +19,8 @@ From the overhaul request of 2026-12-25:
 ## Status
 
 Last updated: 2026-12-29. PRs 1 to 10 are merged, and 0.1.0+4 is on the
-internal track of Google Play. Not merged yet: `feat/app-icon` with the new
-icon, whose colors are still being chosen, and on top of it
-`feat/receipt-themes`.
+internal track of Google Play. PRs 11 and 12 make up 0.1.1+5: merge 12 into 11
+first, then 11 into `main`, so that they are released together.
 
 | # | Branch | Content |
 | --- | --- | --- |
@@ -35,17 +34,16 @@ icon, whose colors are still being chosen, and on top of it
 | 8 | `ci/play-store-deploy` | CI, Play deploy, integration test |
 | 9 | `docs/project-reference` | These documents |
 | 10 | `fix/sheet-safe-area` | Sheets keep to the safe area, neutral bill name |
+| 11 | `feat/app-icon` | New app icon, also for dark mode and themed icons |
+| 12 | `feat/receipt-themes` | Themes and styles based on real receipts, 0.1.1+5 |
 
-Checked on 2026-12-25: 88 unit and widget tests; the integration test on iOS
-27.2 and Android 16 (Android before a last fix to chip colors); a signed
-Android bundle and an unsigned iOS release build.
+Checked on 2026-12-29: 99 unit and widget tests, and the integration test on
+iOS 27.2 and Android 16.
 
 ## Open
 
-- [ ] Merge the new app icon, and raise the version to release it
+- [ ] Merge PRs 12 and 11, which uploads 0.1.1+5 to the internal track
 - [ ] Upload `assets/app_icon/play_store.png` to the store listing
-- [ ] Choose the colors of the app icon for light mode
-- [ ] Merge the receipt themes
 
 ### Ideas, not planned
 
@@ -59,7 +57,7 @@ Android bundle and an unsigned iOS release build.
 
 Newest first. Add a dated entry for every change.
 
-### 2026-12-29: receipt themes
+### 2026-12-29: receipt themes, 0.1.1+5
 
 - **Added:** themes Carbon copy, Guest check, Cash register, Take-away, Dot
   matrix and Fine dining; styles Tear-off, Keys, Stamp, Form and Menu card; page patterns, dot leaders, a
