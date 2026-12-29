@@ -18,9 +18,8 @@ From the overhaul request of 2026-12-25:
 
 ## Status
 
-Last updated: 2026-12-25. The PRs are open, each based on the one
-before; the number is also the PR number. Merge them in this order, with merge
-commits:
+Last updated: 2026-12-29. PRs 1 to 10 are merged, and 0.1.0+4 is on the
+internal track of Google Play. `feat/app-icon` holds the new icon.
 
 | # | Branch | Content |
 | --- | --- | --- |
@@ -41,10 +40,8 @@ Android bundle and an unsigned iOS release build.
 
 ## Open
 
-- [ ] Merge the PRs
-- [ ] Set the signing and Play secrets ([RELEASING.md](RELEASING.md))
-- [ ] Confirm that version code 4 is still free in Play Console
-- [ ] See both GitHub workflows pass; they have not run yet
+- [ ] Merge the new app icon, and raise the version to release it
+- [ ] Upload `assets/app_icon/play_store.png` to the store listing
 - [ ] Choose the default theme and style; Thermal with Ticket for now
 
 ### Ideas, not planned
@@ -58,6 +55,14 @@ Android bundle and an unsigned iOS release build.
 ## Change log
 
 Newest first. Add a dated entry for every change.
+
+### 2026-12-29: app icon
+
+- **Changed:** new app icon, a receipt torn into two shares on oat, and on black
+  in dark mode on iOS
+- **Added:** adaptive and themed icons on Android. The icon is drawn by a
+  script; see [assets/app_icon](../assets/app_icon/README.md).
+- **Removed:** the exports of the placeholder icon
 
 ### 2026-12-25: safe area and bill name
 

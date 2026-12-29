@@ -82,6 +82,11 @@ suggested style. The default is Thermal with Ticket, in the system's mode.
 Body text is Barlow everywhere. On background and surface, text reaches a
 contrast of 7:1, and muted text and highlights reach 4.5:1.
 
+The app icon is a receipt torn into two shares, with a red total on oat. It
+does not change with the theme. iOS shows it on black in dark mode; Android has
+no icon for dark mode. On Android 13 and later it follows the colors of
+the system when themed icons are on.
+
 ## Receipt
 
 - Looks like thermal paper in every theme: off-white, ragged at both ends,
