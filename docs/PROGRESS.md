@@ -19,8 +19,8 @@ From the overhaul request of 2026-12-25:
 ## Status
 
 Last updated: 2026-12-29. PRs 1 to 10 are merged, and 0.1.0+4 is on the
-internal track of Google Play. PRs 11 and 12 make up 0.1.1+5: merge 12 into 11
-first, then 11 into `main`, so that they are released together.
+internal track of Google Play. PRs 12 and 13 make up 0.1.1+5: merge 13 into 12
+first, then 12 into `main`, so that they are released together.
 
 | # | Branch | Content |
 | --- | --- | --- |
@@ -34,15 +34,15 @@ first, then 11 into `main`, so that they are released together.
 | 8 | `ci/play-store-deploy` | CI, Play deploy, integration test |
 | 9 | `docs/project-reference` | These documents |
 | 10 | `fix/sheet-safe-area` | Sheets keep to the safe area, neutral bill name |
-| 11 | `feat/app-icon` | New app icon, also for dark mode and themed icons |
-| 12 | `feat/receipt-themes` | Themes and styles based on real receipts, 0.1.1+5 |
+| 12 | `feat/app-icon` | New app icon, also for dark mode and themed icons |
+| 13 | `feat/receipt-themes` | Themes and styles based on real receipts, 0.1.1+5 |
 
 Checked on 2026-12-29: 99 unit and widget tests, and the integration test on
 iOS 27.2 and Android 16.
 
 ## Open
 
-- [ ] Merge PRs 12 and 11, which uploads 0.1.1+5 to the internal track
+- [ ] Merge PRs 13 and 12, which uploads 0.1.1+5 to the internal track
 - [ ] Upload `assets/app_icon/play_store.png` to the store listing
 
 ### Ideas, not planned
