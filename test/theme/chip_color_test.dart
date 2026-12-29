@@ -8,7 +8,7 @@ import 'package:split_receipt/theme/build_theme.dart';
 
 void main() {
   testWidgets('a chip fades straight to the accent color', (tester) async {
-    const theme = AppTheme.lagoon;
+    const theme = AppTheme.guestCheck;
     final key = GlobalKey();
 
     Widget chip({required bool selected}) => MaterialApp(
@@ -49,11 +49,11 @@ void main() {
     await tester.pumpWidget(chip(selected: false));
     await tester.pumpWidget(chip(selected: true));
 
-    // The accent has no red in it at all, unlike the secondary color.
+    // The accent has little red in it, unlike the secondary color.
     for (var frame = 0; frame < 8; frame++) {
       await tester.pump(const Duration(milliseconds: 30));
       final color = await centerColor();
-      if (color.a > 0.2) expect(color.r, lessThan(0.05));
+      if (color.a > 0.2) expect(color.r, lessThan(0.2));
     }
     await tester.pumpAndSettle();
     expect(await centerColor(), theme.light.accent);

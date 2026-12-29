@@ -8,8 +8,10 @@ import 'package:split_receipt/helpers/rate.dart';
 import 'package:split_receipt/models/bill.dart';
 import 'package:split_receipt/models/bill_extras.dart';
 import 'package:split_receipt/models/bill_split.dart';
+import 'package:split_receipt/theme/app_tokens.dart';
+import 'package:split_receipt/theme/receipt_stock.dart';
 
-/// A [Bill] printed as a paper receipt.
+/// A [Bill] printed as a paper receipt, on the paper of the current theme.
 class Receipt extends StatelessWidget {
   const Receipt({super.key, required this.bill});
 
@@ -17,22 +19,35 @@ class Receipt extends StatelessWidget {
 
   final Bill bill;
 
-  static const _body = TextStyle(
-    fontFamily: 'IBMPlexMono',
-    fontSize: 14,
-    height: 1.45,
-    color: ReceiptColors.ink,
+  @override
+  Widget build(BuildContext context) =>
+      _PrintedReceipt(bill: bill, stock: AppTokens.of(context).stock);
+}
+
+class _PrintedReceipt extends StatelessWidget {
+  const _PrintedReceipt({required this.bill, required this.stock});
+
+  final Bill bill;
+  final ReceiptStock stock;
+
+  TextStyle get _body => TextStyle(
+    fontFamily: stock.font,
+    fontSize: 14 * stock.fontScale,
+    height: 1.45 / stock.fontScale,
+    color: stock.ink,
   );
-  static const _strong = TextStyle(fontWeight: FontWeight.w600);
-  static const _faded = TextStyle(fontSize: 12, color: ReceiptColors.inkFaded);
+  TextStyle get _strong => TextStyle(fontWeight: stock.strongWeight);
+  TextStyle get _faded =>
+      TextStyle(fontSize: 12 * stock.fontScale, color: stock.inkFaded);
 
   @override
   Widget build(BuildContext context) {
     final split = BillSplit.of(bill);
 
     return SizedBox(
-      width: width,
+      width: Receipt.width,
       child: ReceiptPaper(
+        color: stock.paper,
         seed: bill.createdAt.millisecondsSinceEpoch,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
@@ -43,22 +58,22 @@ class Receipt extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _header(),
-                const _Rule(),
+                _Rule(stock.inkFaded),
                 for (final item in bill.items)
                   _Line(item.name, _amount(item.amount)),
-                const _Rule(),
+                _Rule(stock.inkFaded),
                 ..._adjustments(),
                 _total(split.total),
-                const _Rule(),
+                _Rule(stock.inkFaded),
                 ..._shares(split),
-                const _Rule(),
+                _Rule(stock.inkFaded),
                 const SizedBox(height: 14),
-                ReceiptBarcode(data: bill.id),
+                ReceiptBarcode(data: bill.id, color: stock.ink),
                 const SizedBox(height: 10),
                 if (bill.isSettled)
                   const Center(child: SettledStamp())
                 else
-                  const Text(
+                  Text(
                     'THANK YOU, COME AGAIN',
                     textAlign: TextAlign.center,
                     style: _faded,
@@ -80,11 +95,11 @@ class Receipt extends StatelessWidget {
         Text(
           title.isEmpty ? 'SPLIT BILLS' : title.toUpperCase(),
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 26,
-            height: 1.2,
+          style: TextStyle(
+            fontSize: 26 * stock.fontScale,
+            height: 1.2 / stock.fontScale,
             letterSpacing: 2,
-            fontWeight: FontWeight.w600,
+            fontWeight: stock.strongWeight,
           ),
         ),
         const SizedBox(height: 4),
@@ -113,7 +128,10 @@ class Receipt extends StatelessWidget {
     return _Line(
       'TOTAL',
       formatMoney(total, bill.currency),
-      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+      style: TextStyle(
+        fontSize: 20 * stock.fontScale,
+        fontWeight: stock.strongWeight,
+      ),
     );
   }
 
@@ -176,22 +194,26 @@ class _Line extends StatelessWidget {
 
 /// A dashed line across the receipt.
 class _Rule extends StatelessWidget {
-  const _Rule();
+  const _Rule(this.color);
+
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 10),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: CustomPaint(
-        size: Size(double.infinity, 1.5),
-        painter: _DashPainter(),
+        size: const Size(double.infinity, 1.5),
+        painter: _DashPainter(color),
       ),
     );
   }
 }
 
 class _DashPainter extends CustomPainter {
-  const _DashPainter();
+  const _DashPainter(this.color);
+
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -199,12 +221,12 @@ class _DashPainter extends CustomPainter {
     // Fit whole dashes, so that the line ends flush with the text.
     final gaps = (size.width - dash) ~/ (dash + 4);
     final step = (size.width - dash) / gaps;
-    final paint = Paint()..color = ReceiptColors.inkFaded;
+    final paint = Paint()..color = color;
     for (var i = 0; i <= gaps; i++) {
       canvas.drawRect(Rect.fromLTWH(i * step, 0, dash, size.height), paint);
     }
   }
 
   @override
-  bool shouldRepaint(_DashPainter oldDelegate) => false;
+  bool shouldRepaint(_DashPainter oldDelegate) => oldDelegate.color != color;
 }

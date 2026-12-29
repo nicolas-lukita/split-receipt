@@ -33,7 +33,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tap(find.byTooltip('Appearance'));
-    await tap(find.text('Lagoon'));
+    await tap(find.text('Cash register'));
     await tester.pageBack();
     await tester.pumpAndSettle();
 

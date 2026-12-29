@@ -42,9 +42,17 @@ Use these rather than dividing yourself, or shares stop adding up.
 ## Theme
 
 `buildTheme(theme, style, brightness)` builds the `ThemeData`. `AppTheme`
-holds palettes and fonts, `UiStyle` names the shape language, and `AppTokens`
-is the theme extension for what `ThemeData` cannot express, such as the
-surface shape and shadow. `AppSurface` is the card that draws them.
+holds palettes, fonts, the page pattern (`PaperPattern`) and the paper of the
+receipt (`ReceiptStock`). `UiStyle` names the shape language. `AppTokens` is
+the theme extension for what `ThemeData` cannot express, such as the surface
+shape and shadow.
+
+| Widget | Draws |
+| --- | --- |
+| `AppSurface` | Cards, with the borders from `ticket_border.dart` and `till_borders.dart` |
+| `PaperBackdrop` | The pattern behind a page |
+| `LeaderRow` | A label, dots and an amount |
+| `TotalDisplay` | The running total; a lit display in the Keys style |
 
 To add a theme or style, add an enum value and handle it in the switches the
 compiler points out. `test/theme/app_theme_test.dart` checks new palettes.
@@ -53,8 +61,8 @@ compiler points out. `test/theme/app_theme_test.dart` checks new palettes.
 
 | File | Role |
 | --- | --- |
-| `receipt.dart` | Content, set in IBM Plex Mono |
-| `receipt_paper.dart` | Paper color, creases, specks, curl, shadow |
+| `receipt.dart` | Content, in the ink and font of the theme's `ReceiptStock` |
+| `receipt_paper.dart` | Creases, specks, curl, shadow |
 | `torn_edge_clipper.dart` | Ragged ends |
 | `receipt_printer.dart` | Printing and tearing animation |
 
@@ -81,9 +89,11 @@ device with real storage. CI runs everything except the integration test.
 | 2026-12-25 | Whole minor units for money | Doubles made shares differ from the total |
 | 2026-12-25 | Assign people per item on one page | One page per person made it hard to see what was unassigned |
 | 2026-12-25 | Block printing while an item is unassigned | Otherwise part of the bill is paid by nobody |
-| 2026-12-25 | Separate theme and style | Gives 20 looks from 9 definitions |
+| 2026-12-25 | Separate theme and style | 36 looks from 12 definitions |
 | 2026-12-25 | `json_serializable` and `equatable`, no `freezed` | Already in use, and the models are small |
 | 2026-12-25 | Fonts bundled as assets | Work offline and need no network request |
 | 2026-12-25 | Receipt drawn in code, no images | Sharp at any size, and every receipt differs |
 | 2026-12-25 | `material_ui` package | `flutter/material.dart` is deprecated |
 | 2026-12-25 | Deploy when the version in `pubspec.yaml` changes | A release is a reviewed change, and the tag prevents a second upload |
+| 2026-12-29 | Themes are real kinds of receipts. Replaces Night market, Trattoria, Lagoon and Riso, and the styles Soft and Block | They were palettes without a link to receipts |
+| 2026-12-29 | The receipt takes its paper from the theme. Replaces one white receipt for all themes | A carbon copy or guest check is recognized by its paper |

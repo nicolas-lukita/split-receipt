@@ -1,15 +1,21 @@
 import 'package:flutter/widgets.dart';
 import 'package:split_receipt/theme/app_palette.dart';
+import 'package:split_receipt/theme/paper_pattern.dart';
+import 'package:split_receipt/theme/receipt_stock.dart';
 import 'package:split_receipt/theme/ui_style.dart';
 
-/// Color and type identity of the app. Combine it with any [UiStyle].
+/// Color, type and paper of the app, each taken from a real kind of receipt.
+/// Combine it with any [UiStyle].
 enum AppTheme {
+  /// White thermal paper with the red stripes of a roll that runs out.
   thermal(
-    label: 'Thermal',
-    description: 'Black print on white, one red line',
+    label: 'Thermal roll',
+    description: 'Black print, red end-of-roll stripes',
     displayFont: 'IBMPlexMono',
     displayWeight: FontWeight.w600,
-    suggestedStyle: UiStyle.ticket,
+    suggestedStyle: UiStyle.tearOff,
+    pattern: PaperPattern.rollEnd,
+    stock: ReceiptStock(),
     light: AppPalette(
       background: Color(0xFFE9E9E7),
       surface: Color(0xFFFCFCFB),
@@ -31,113 +37,182 @@ enum AppTheme {
       support: Color(0xFFFF7381),
     ),
   ),
-  nightMarket(
-    label: 'Night market',
-    description: 'Lantern amber over deep indigo',
-    displayFont: 'BarlowCondensed',
-    displayScale: 1.2,
-    displayWeight: FontWeight.w600,
-    suggestedStyle: UiStyle.soft,
+
+  /// The yellow sheet of a carbon copy set, and in the dark the carbon sheet.
+  carbonCopy(
+    label: 'Carbon copy',
+    description: 'The yellow sheet, pressed in blue',
+    displayFont: 'CourierPrime',
+    displayWeight: FontWeight.w700,
+    suggestedStyle: UiStyle.ticket,
+    pattern: PaperPattern.plain,
+    stock: ReceiptStock(
+      paper: Color(0xFFFCEFA4),
+      ink: Color(0xFF1E2A78),
+      inkFaded: Color(0xFF4A4F80),
+      font: 'CourierPrime',
+      strongWeight: FontWeight.w700,
+    ),
     light: AppPalette(
-      background: Color(0xFFE8E5F6),
-      surface: Color(0xFFFFFFFF),
-      ink: Color(0xFF1D1940),
-      inkMuted: Color(0xFF5B5680),
-      outline: Color(0xFFC9C4E2),
-      accent: Color(0xFFFFB627),
-      onAccent: Color(0xFF1D1940),
-      support: Color(0xFFC02260),
+      background: Color(0xFFF5DC6B),
+      surface: Color(0xFFFFF8D6),
+      ink: Color(0xFF1E2A78),
+      inkMuted: Color(0xFF454A7C),
+      outline: Color(0xFFCDB03C),
+      accent: Color(0xFF2A3A9E),
+      onAccent: Color(0xFFFFF8D6),
+      support: Color(0xFFA3103F),
     ),
     dark: AppPalette(
-      background: Color(0xFF131029),
-      surface: Color(0xFF231F45),
-      ink: Color(0xFFF5F1FF),
-      inkMuted: Color(0xFFB3ACD6),
-      outline: Color(0xFF433D74),
-      accent: Color(0xFFFFB627),
-      onAccent: Color(0xFF1D1940),
-      support: Color(0xFFFF86AC),
+      background: Color(0xFF10142E),
+      surface: Color(0xFF1D2450),
+      ink: Color(0xFFFAEB9E),
+      inkMuted: Color(0xFFB4B6D6),
+      outline: Color(0xFF3E4780),
+      accent: Color(0xFFF5DC6B),
+      onAccent: Color(0xFF10142E),
+      support: Color(0xFFFF93B0),
     ),
   ),
-  trattoria(
-    label: 'Trattoria',
-    description: 'Tomato, basil and a printed menu',
+
+  /// The green order pad of a diner.
+  guestCheck(
+    label: 'Guest check',
+    description: 'A diner order pad, table for four',
     displayFont: 'DMSerifDisplay',
     displayWeight: FontWeight.w400,
     suggestedStyle: UiStyle.ledger,
+    pattern: PaperPattern.margin,
+    stock: ReceiptStock(
+      paper: Color(0xFFE9F4E1),
+      ink: Color(0xFF14321F),
+      inkFaded: Color(0xFF45614D),
+    ),
     light: AppPalette(
-      background: Color(0xFFEFF3EA),
-      surface: Color(0xFFFFFFFF),
-      ink: Color(0xFF1E2A1F),
-      inkMuted: Color(0xFF55634F),
-      outline: Color(0xFFC3CEB9),
-      accent: Color(0xFFBF2F1C),
-      onAccent: Color(0xFFFFFFFF),
-      support: Color(0xFF2B6A37),
+      background: Color(0xFFD3E7D0),
+      surface: Color(0xFFF3FAEE),
+      ink: Color(0xFF14321F),
+      inkMuted: Color(0xFF3F5C48),
+      outline: Color(0xFF8DB596),
+      accent: Color(0xFF1F5B38),
+      onAccent: Color(0xFFF3FAEE),
+      support: Color(0xFFB0202C),
     ),
     dark: AppPalette(
-      background: Color(0xFF101711),
-      surface: Color(0xFF1D281E),
-      ink: Color(0xFFF0F5EA),
-      inkMuted: Color(0xFFA9B8A1),
-      outline: Color(0xFF3C4B3B),
-      accent: Color(0xFFFF7F69),
-      onAccent: Color(0xFF2B0A05),
-      support: Color(0xFF8FD09A),
+      background: Color(0xFF0C1A12),
+      surface: Color(0xFF17291E),
+      ink: Color(0xFFE3F3E2),
+      inkMuted: Color(0xFF9DBBA3),
+      outline: Color(0xFF35553F),
+      accent: Color(0xFF8FD3A0),
+      onAccent: Color(0xFF0C1A12),
+      support: Color(0xFFFF8C86),
     ),
   ),
-  lagoon(
-    label: 'Lagoon',
-    description: 'Clear teal water with a touch of coral',
-    displayFont: 'VarelaRound',
-    displayWeight: FontWeight.w400,
-    suggestedStyle: UiStyle.soft,
+
+  /// The machine itself: putty plastic, a red total key and a lit display.
+  register(
+    label: 'Cash register',
+    description: 'Putty plastic and a red total key',
+    displayFont: 'BarlowCondensed',
+    displayScale: 1.2,
+    displayWeight: FontWeight.w600,
+    suggestedStyle: UiStyle.keys,
+    pattern: PaperPattern.plain,
+    stock: ReceiptStock(),
     light: AppPalette(
-      background: Color(0xFFDDF0F1),
-      surface: Color(0xFFFFFFFF),
-      ink: Color(0xFF0D2D35),
-      inkMuted: Color(0xFF47636A),
-      outline: Color(0xFFB2D3D6),
-      accent: Color(0xFF00717F),
+      background: Color(0xFFD8D1C1),
+      surface: Color(0xFFF7F3E8),
+      ink: Color(0xFF23211C),
+      inkMuted: Color(0xFF565040),
+      outline: Color(0xFFA89F8B),
+      accent: Color(0xFFC2371B),
       onAccent: Color(0xFFFFFFFF),
-      support: Color(0xFFBE4024),
+      support: Color(0xFF0A5C52),
     ),
     dark: AppPalette(
-      background: Color(0xFF071E25),
-      surface: Color(0xFF103039),
-      ink: Color(0xFFE8F7F8),
-      inkMuted: Color(0xFF9CC0C5),
-      outline: Color(0xFF27505A),
-      accent: Color(0xFF55D3DB),
-      onAccent: Color(0xFF05262C),
-      support: Color(0xFFFF9C85),
+      background: Color(0xFF161513),
+      surface: Color(0xFF2B2926),
+      ink: Color(0xFFF2EDE0),
+      inkMuted: Color(0xFFB5AD9B),
+      outline: Color(0xFF4D4941),
+      accent: Color(0xFFFF8A5C),
+      onAccent: Color(0xFF23120A),
+      support: Color(0xFF5FE3C0),
     ),
   ),
-  riso(
-    label: 'Riso',
-    description: 'Two loud inks, fresh off the press',
+
+  /// Brown paper bag with the bill stapled to it.
+  takeAway(
+    label: 'Take-away',
+    description: 'Brown paper bag, stamped in red',
     displayFont: 'ArchivoBlack',
     displayWeight: FontWeight.w400,
-    suggestedStyle: UiStyle.block,
+    suggestedStyle: UiStyle.stamp,
+    pattern: PaperPattern.fibres,
+    stock: ReceiptStock(
+      paper: Color(0xFFFBF4E4),
+      ink: Color(0xFF2E1C0E),
+      inkFaded: Color(0xFF6B5238),
+    ),
     light: AppPalette(
-      background: Color(0xFFFFD6EA),
-      surface: Color(0xFFFDFDFD),
-      ink: Color(0xFF17206B),
-      inkMuted: Color(0xFF4C548F),
-      outline: Color(0xFFB9BDE3),
-      accent: Color(0xFF2B46E8),
-      onAccent: Color(0xFFFFFFFF),
-      support: Color(0xFFA3005B),
+      background: Color(0xFFD8B689),
+      surface: Color(0xFFF6E9D3),
+      ink: Color(0xFF2E1C0E),
+      inkMuted: Color(0xFF5A3B1F),
+      outline: Color(0xFFA67F50),
+      accent: Color(0xFF9C2415),
+      onAccent: Color(0xFFFFF3DE),
+      support: Color(0xFF861A10),
     ),
     dark: AppPalette(
-      background: Color(0xFF0D1245),
-      surface: Color(0xFF1A2163),
-      ink: Color(0xFFF1F2FF),
-      inkMuted: Color(0xFFB4BAEE),
-      outline: Color(0xFF3A438F),
-      accent: Color(0xFFFF7AC3),
-      onAccent: Color(0xFF0D1245),
-      support: Color(0xFFA5B4FF),
+      background: Color(0xFF1D130A),
+      surface: Color(0xFF2F2114),
+      ink: Color(0xFFF6E7CF),
+      inkMuted: Color(0xFFC2A98A),
+      outline: Color(0xFF5D4630),
+      accent: Color(0xFFE8A15C),
+      onAccent: Color(0xFF1D130A),
+      support: Color(0xFFFF8F78),
+    ),
+  ),
+
+  /// Continuous paper from an old printer with a violet ribbon.
+  dotMatrix(
+    label: 'Dot matrix',
+    description: 'Violet ribbon on striped paper',
+    displayFont: 'VT323',
+    displayScale: 1.3,
+    displayWeight: FontWeight.w400,
+    suggestedStyle: UiStyle.form,
+    pattern: PaperPattern.bars,
+    stock: ReceiptStock(
+      paper: Color(0xFFFAF9FD),
+      ink: Color(0xFF3B1F78),
+      inkFaded: Color(0xFF6A579A),
+      font: 'VT323',
+      fontScale: 1.25,
+      strongWeight: FontWeight.w400,
+    ),
+    light: AppPalette(
+      background: Color(0xFFF1EEF8),
+      surface: Color(0xFFFFFFFF),
+      ink: Color(0xFF3B1F78),
+      inkMuted: Color(0xFF5F4C8C),
+      outline: Color(0xFFB9ADDA),
+      accent: Color(0xFF5B2DB0),
+      onAccent: Color(0xFFFFFFFF),
+      support: Color(0xFFB0124F),
+    ),
+    dark: AppPalette(
+      background: Color(0xFF150F24),
+      surface: Color(0xFF231A3A),
+      ink: Color(0xFFEFE8FF),
+      inkMuted: Color(0xFFB3A4D8),
+      outline: Color(0xFF463869),
+      accent: Color(0xFFB79BFF),
+      onAccent: Color(0xFF150F24),
+      support: Color(0xFFFF86B4),
     ),
   );
 
@@ -147,6 +222,8 @@ enum AppTheme {
     required this.displayFont,
     required this.displayWeight,
     required this.suggestedStyle,
+    required this.pattern,
+    required this.stock,
     required this.light,
     required this.dark,
     this.displayScale = 1,
@@ -164,6 +241,11 @@ enum AppTheme {
 
   /// The style this theme was drawn for.
   final UiStyle suggestedStyle;
+
+  final PaperPattern pattern;
+
+  /// What receipts are printed on.
+  final ReceiptStock stock;
 
   final AppPalette light;
   final AppPalette dark;

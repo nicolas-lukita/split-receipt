@@ -61,23 +61,31 @@ does not convert them. A new bill starts in the currency of the last one.
 
 ## Appearance
 
-Any theme combines with any style. Selecting a theme also selects its
-suggested style. The default is Thermal with Ticket, in the system's mode.
+Every theme is a real kind of receipt, and every style is something found at a
+till. Any theme combines with any style. Selecting a theme also selects its
+suggested style. The default is Thermal roll with Tear-off, in the system's
+mode.
 
-| Theme | Character | Title font | Suggested style |
-| --- | --- | --- | --- |
-| Thermal | Black print on white, one red line | IBM Plex Mono | Ticket |
-| Night market | Lantern amber over deep indigo | Barlow Condensed | Soft |
-| Trattoria | Tomato, basil and a printed menu | DM Serif Display | Ledger |
-| Lagoon | Clear teal with a touch of coral | Varela Round | Soft |
-| Riso | Two loud inks | Archivo Black | Block |
+| Theme | Character | Page | Title font | Suggested style |
+| --- | --- | --- | --- | --- |
+| Thermal roll | Black print on white | Red end-of-roll stripes on both sides | IBM Plex Mono | Tear-off |
+| Carbon copy | Yellow sheet, blue print; the carbon sheet in dark mode | Plain | Courier Prime | Stub |
+| Guest check | Green order pad of a diner | Red margin line | DM Serif Display | Ruled |
+| Cash register | Putty plastic, red total key | Plain | Barlow Condensed | Keys |
+| Take-away | Brown paper bag, stamped in red | Paper fibres | Archivo Black | Stamp |
+| Dot matrix | Violet ribbon on continuous paper | Tinted bars | VT323 | Form |
 
 | Style | Shape |
 | --- | --- |
-| Ticket | Notched cards, small corners |
-| Soft | Large corners, pill buttons, soft shadow |
-| Block | Square, thick outline, hard shadow |
-| Ledger | No boxes, ruled lines |
+| Tear-off | Cards with a ragged lower edge |
+| Stub | Notched cards, small corners |
+| Ruled | No boxes, ruled lines |
+| Keys | Raised keys, and the total on a lit display |
+| Stamp | Double frame |
+| Form | Punched strips and perforations on both sides |
+
+In every style, dots lead from an item to its price, amounts use the font of
+the receipt, and a perforation closes the app bar.
 
 Body text is Barlow everywhere. On background and surface, text reaches a
 contrast of 7:1, and muted text and highlights reach 4.5:1.
@@ -89,8 +97,11 @@ the system when themed icons are on.
 
 ## Receipt
 
-- Looks like thermal paper in every theme: off-white, ragged at both ends,
-  with creases, specks and a slight curl. The same bill always looks the same.
+- Paper, ink and font come from the theme, such as blue Courier on yellow for
+  Carbon copy, and are the same in light and dark mode. A shared picture uses
+  the theme that is selected at that moment.
+- Ragged at both ends, with creases, specks and a slight curl. The same bill
+  is always torn and creased in the same way.
 - Lists the items, subtotal and extras, the total, and what each person pays
   with the items behind it.
 - Marks people who have paid, and gets a red SETTLED stamp when all have.

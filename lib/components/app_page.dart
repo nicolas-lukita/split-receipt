@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:split_receipt/components/paper_backdrop.dart';
 
 /// Standard page frame: a title, scrolling content and a pinned bottom bar.
 class AppPage extends StatelessWidget {
@@ -28,30 +29,32 @@ class AppPage extends StatelessWidget {
         title: title == null ? null : Text(title),
         actions: actions,
       ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: maxContentWidth),
-            child: Column(
-              children: [
-                Expanded(
-                  child: CustomScrollView(
-                    slivers: [
-                      for (final sliver in slivers)
-                        SliverPadding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          sliver: sliver,
-                        ),
-                      const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                    ],
+      body: PaperBackdrop(
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: maxContentWidth),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: CustomScrollView(
+                      slivers: [
+                        for (final sliver in slivers)
+                          SliverPadding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            sliver: sliver,
+                          ),
+                        const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                      ],
+                    ),
                   ),
-                ),
-                if (bottom != null)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                    child: bottom,
-                  ),
-              ],
+                  if (bottom != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                      child: bottom,
+                    ),
+                ],
+              ),
             ),
           ),
         ),

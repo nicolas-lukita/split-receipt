@@ -19,7 +19,9 @@ From the overhaul request of 2026-12-25:
 ## Status
 
 Last updated: 2026-12-29. PRs 1 to 10 are merged, and 0.1.0+4 is on the
-internal track of Google Play. `feat/app-icon` holds the new icon.
+internal track of Google Play. Not merged yet: `feat/app-icon` with the new
+icon, whose colors are still being chosen, and on top of it
+`feat/receipt-themes`.
 
 | # | Branch | Content |
 | --- | --- | --- |
@@ -42,7 +44,8 @@ Android bundle and an unsigned iOS release build.
 
 - [ ] Merge the new app icon, and raise the version to release it
 - [ ] Upload `assets/app_icon/play_store.png` to the store listing
-- [ ] Choose the default theme and style; Thermal with Ticket for now
+- [ ] Choose the colors of the app icon for light mode
+- [ ] Merge the receipt themes
 
 ### Ideas, not planned
 
@@ -55,6 +58,16 @@ Android bundle and an unsigned iOS release build.
 ## Change log
 
 Newest first. Add a dated entry for every change.
+
+### 2026-12-29: receipt themes
+
+- **Added:** themes Carbon copy, Guest check, Cash register, Take-away and Dot
+  matrix; styles Tear-off, Keys, Stamp and Form; page patterns, dot leaders, a
+  lit total display, and receipts on the paper of the theme
+- **Changed:** Thermal is now Thermal roll, with Tear-off as its style; Ticket
+  is shown as Stub and Ledger as Ruled
+- **Removed:** themes Night market, Trattoria, Lagoon and Riso; styles Soft and
+  Block. Who used one gets the default.
 
 ### 2026-12-29: app icon
 

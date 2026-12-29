@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:split_receipt/components/paper_backdrop.dart';
+import 'package:split_receipt/pages/appearance/components/paper_swatch.dart';
 import 'package:split_receipt/theme/app_theme.dart';
 import 'package:split_receipt/theme/build_theme.dart';
 
-/// A theme, drawn in its own colors and type.
+/// A theme, drawn on its own paper and in its own type.
 class ThemeOption extends StatelessWidget {
   const ThemeOption({
     super.key,
@@ -38,41 +40,32 @@ class ThemeOption extends StatelessWidget {
             width: selected ? 2.5 : 1,
           ),
         ),
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(theme.label, style: textTheme.headlineSmall),
-                      const SizedBox(height: 2),
-                      Text(theme.description, style: textTheme.bodySmall),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                for (final color in [
-                  palette.surface,
-                  palette.accent,
-                  palette.support,
-                ])
-                  Align(
-                    widthFactor: 0.7,
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: palette.background, width: 2),
-                      ),
+        child: CustomPaint(
+          painter: PaperPatternPainter(
+            pattern: theme.pattern,
+            ink: palette.accent,
+            highlight: palette.support,
+          ),
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(theme.label, style: textTheme.headlineSmall),
+                        const SizedBox(height: 2),
+                        Text(theme.description, style: textTheme.bodySmall),
+                      ],
                     ),
                   ),
-              ],
+                  const SizedBox(width: 12),
+                  PaperSwatch(theme: theme),
+                ],
+              ),
             ),
           ),
         ),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:split_receipt/theme/app_palette.dart';
 import 'package:split_receipt/theme/app_theme.dart';
 import 'package:split_receipt/theme/app_tokens.dart';
+import 'package:split_receipt/theme/till_borders.dart';
 import 'package:split_receipt/theme/ui_style.dart';
 
 const _bodyFont = 'Barlow';
@@ -10,20 +11,34 @@ const _bodyFont = 'Barlow';
 /// brightness.
 ThemeData buildTheme(AppTheme theme, UiStyle style, Brightness brightness) {
   final palette = theme.palette(brightness);
-  final tokens = AppTokens(palette: palette, style: style);
+  final tokens = AppTokens(
+    palette: palette,
+    style: style,
+    pattern: theme.pattern,
+    stock: theme.stock,
+  );
   final textTheme = _textTheme(theme, palette);
 
   final buttonSide = BorderSide(
     color: palette.ink,
-    width: style == UiStyle.block ? 2.5 : 1.25,
+    width: style == UiStyle.stamp ? 2 : 1.25,
   );
   const buttonSize = Size.fromHeight(54);
+  final isKeys = style == UiStyle.keys;
+  // Centers the label on the face of the key.
+  final buttonPadding = EdgeInsets.fromLTRB(
+    16,
+    0,
+    16,
+    isKeys ? KeycapBorder.lip : 0,
+  );
 
   return ThemeData(
     brightness: brightness,
     fontFamily: _bodyFont,
     textTheme: textTheme,
     scaffoldBackgroundColor: palette.background,
+    iconTheme: IconThemeData(color: palette.ink),
     extensions: [tokens],
     colorScheme: ColorScheme(
       brightness: brightness,
@@ -48,25 +63,42 @@ ThemeData buildTheme(AppTheme theme, UiStyle style, Brightness brightness) {
       scrolledUnderElevation: 0,
       centerTitle: false,
       titleTextStyle: textTheme.headlineSmall,
+      shape: PerforatedBorder(color: palette.outline),
     ),
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        minimumSize: buttonSize,
-        textStyle: textTheme.titleMedium,
-        disabledBackgroundColor: palette.outline,
-        disabledForegroundColor: palette.inkMuted,
-        shape: style == UiStyle.block
-            ? tokens.buttonShape.copyWith(side: buttonSide)
-            : tokens.buttonShape,
-      ),
+      style:
+          FilledButton.styleFrom(
+            minimumSize: buttonSize,
+            textStyle: textTheme.titleMedium,
+            disabledBackgroundColor: palette.outline,
+            disabledForegroundColor: palette.inkMuted,
+            padding: buttonPadding,
+            shape: tokens.buttonShape,
+          ).copyWith(
+            shape: isKeys
+                ? WidgetStateProperty.resolveWith(
+                    (states) => KeycapBorder(
+                      lipColor: AppTokens.lipOf(
+                        states.contains(WidgetState.disabled)
+                            ? palette.outline
+                            : palette.accent,
+                      ),
+                    ),
+                  )
+                : null,
+          ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: buttonSize,
         textStyle: textTheme.titleMedium,
         foregroundColor: palette.ink,
-        side: buttonSide,
-        shape: tokens.buttonShape,
+        backgroundColor: isKeys ? palette.surface : null,
+        padding: buttonPadding,
+        side: isKeys ? BorderSide.none : buttonSide,
+        shape: isKeys
+            ? KeycapBorder(lipColor: palette.outline)
+            : tokens.buttonShape,
       ),
     ),
     chipTheme: ChipThemeData(
@@ -83,7 +115,7 @@ ThemeData buildTheme(AppTheme theme, UiStyle style, Brightness brightness) {
           color: states.contains(WidgetState.selected)
               ? palette.accent
               : palette.inkMuted,
-          width: style == UiStyle.block ? 2 : 1,
+          width: style == UiStyle.stamp ? 2 : 1,
         ),
       ),
       shape: tokens.buttonShape,
@@ -111,7 +143,7 @@ ThemeData buildTheme(AppTheme theme, UiStyle style, Brightness brightness) {
       dragHandleColor: palette.outline,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(style == UiStyle.soft ? 28 : 8),
+          top: Radius.circular(isKeys ? 16 : tokens.cornerRadius),
         ),
       ),
     ),
@@ -124,7 +156,7 @@ ThemeData buildTheme(AppTheme theme, UiStyle style, Brightness brightness) {
       actionTextColor: palette.background,
       shape: tokens.buttonShape,
     ),
-    inputDecorationTheme: _inputTheme(palette, style),
+    inputDecorationTheme: _inputTheme(tokens),
   );
 }
 
@@ -157,29 +189,26 @@ TextTheme _textTheme(AppTheme theme, AppPalette palette) {
   );
 }
 
-InputDecorationTheme _inputTheme(AppPalette palette, UiStyle style) {
+InputDecorationTheme _inputTheme(AppTokens tokens) {
+  final AppTokens(:palette, :style) = tokens;
+
   InputBorder border(Color color, double width) {
     final side = BorderSide(color: color, width: width);
     return switch (style) {
-      UiStyle.ticket => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(6),
+      UiStyle.ledger || UiStyle.form => UnderlineInputBorder(borderSide: side),
+      UiStyle.tearOff ||
+      UiStyle.ticket ||
+      UiStyle.keys ||
+      UiStyle.stamp => OutlineInputBorder(
+        borderRadius: BorderRadius.circular(tokens.cornerRadius),
         borderSide: side,
       ),
-      UiStyle.soft => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(18),
-        borderSide: side,
-      ),
-      UiStyle.block => OutlineInputBorder(
-        borderRadius: BorderRadius.zero,
-        borderSide: side.copyWith(width: 2.5),
-      ),
-      UiStyle.ledger => UnderlineInputBorder(borderSide: side),
     };
   }
 
   final idle = switch (style) {
-    UiStyle.block || UiStyle.ledger => palette.ink,
-    UiStyle.ticket || UiStyle.soft => palette.outline,
+    UiStyle.ledger || UiStyle.form || UiStyle.stamp => palette.ink,
+    UiStyle.tearOff || UiStyle.ticket || UiStyle.keys => palette.outline,
   };
   final label = TextStyle(fontFamily: _bodyFont, color: palette.inkMuted);
 

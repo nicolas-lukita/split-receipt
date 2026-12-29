@@ -19,9 +19,9 @@ SettingsState _$SettingsStateFromJson(Map<String, dynamic> json) =>
           $enumDecodeNullable(
             _$UiStyleEnumMap,
             json['style'],
-            unknownValue: UiStyle.ticket,
+            unknownValue: UiStyle.tearOff,
           ) ??
-          UiStyle.ticket,
+          UiStyle.tearOff,
       themeMode:
           $enumDecodeNullable(_$ThemeModeEnumMap, json['themeMode']) ??
           ThemeMode.system,
@@ -36,17 +36,20 @@ Map<String, dynamic> _$SettingsStateToJson(SettingsState instance) =>
 
 const _$AppThemeEnumMap = {
   AppTheme.thermal: 'thermal',
-  AppTheme.nightMarket: 'nightMarket',
-  AppTheme.trattoria: 'trattoria',
-  AppTheme.lagoon: 'lagoon',
-  AppTheme.riso: 'riso',
+  AppTheme.carbonCopy: 'carbonCopy',
+  AppTheme.guestCheck: 'guestCheck',
+  AppTheme.register: 'register',
+  AppTheme.takeAway: 'takeAway',
+  AppTheme.dotMatrix: 'dotMatrix',
 };
 
 const _$UiStyleEnumMap = {
+  UiStyle.tearOff: 'tearOff',
   UiStyle.ticket: 'ticket',
-  UiStyle.soft: 'soft',
-  UiStyle.block: 'block',
   UiStyle.ledger: 'ledger',
+  UiStyle.keys: 'keys',
+  UiStyle.stamp: 'stamp',
+  UiStyle.form: 'form',
 };
 
 const _$ThemeModeEnumMap = {

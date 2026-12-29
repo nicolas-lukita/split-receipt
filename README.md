@@ -8,8 +8,8 @@ Android 7 and iOS 15 or later.
   always add up to the total
 - **Paper receipt:** printed line by line, torn off, and shared as a picture
 - **History:** kept on the device, with who has paid
-- **Your look:** five themes that combine with four UI styles, in light and
-  dark
+- **Your look:** six themes based on real receipts that combine with six
+  component styles, in light and dark
 
 ## Development
 

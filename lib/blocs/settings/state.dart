@@ -10,7 +10,7 @@ part 'state.g.dart';
 class SettingsState extends Equatable {
   const SettingsState({
     this.theme = AppTheme.thermal,
-    this.style = UiStyle.ticket,
+    this.style = UiStyle.tearOff,
     this.themeMode = ThemeMode.system,
   });
 
@@ -20,7 +20,7 @@ class SettingsState extends Equatable {
   // Fall back to the default when a later version drops a value.
   @JsonKey(unknownEnumValue: AppTheme.thermal)
   final AppTheme theme;
-  @JsonKey(unknownEnumValue: UiStyle.ticket)
+  @JsonKey(unknownEnumValue: UiStyle.tearOff)
   final UiStyle style;
   final ThemeMode themeMode;
 

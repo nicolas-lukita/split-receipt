@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:split_receipt/components/app_surface.dart';
+import 'package:split_receipt/components/leader_row.dart';
 import 'package:split_receipt/helpers/money.dart';
 import 'package:split_receipt/models/bill_item.dart';
 import 'package:split_receipt/models/currency.dart';
@@ -20,18 +21,16 @@ class ItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
     return AppSurface(
       onTap: onEdit,
       padding: const EdgeInsets.fromLTRB(16, 6, 4, 6),
       child: Row(
         children: [
-          Expanded(child: Text(item.name, style: textTheme.titleMedium)),
-          const SizedBox(width: 12),
-          Text(
-            formatMoney(item.amount, currency),
-            style: textTheme.titleMedium,
+          Expanded(
+            child: LeaderRow(
+              label: item.name,
+              amount: formatMoney(item.amount, currency),
+            ),
           ),
           IconButton(
             tooltip: 'Remove ${item.name}',
