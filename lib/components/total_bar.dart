@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:split_receipt/components/total_display.dart';
 import 'package:split_receipt/helpers/money.dart';
 import 'package:split_receipt/models/bill.dart';
 
@@ -17,21 +18,10 @@ class TotalBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('Total', style: textTheme.bodyLarge),
-            Text(
-              formatMoney(bill.total, bill.currency),
-              style: textTheme.titleLarge,
-            ),
-          ],
-        ),
+        TotalDisplay(amount: formatMoney(bill.total, bill.currency)),
         const SizedBox(height: 12),
         FilledButton(onPressed: onAction, child: Text(actionLabel)),
       ],

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:split_receipt/blocs/history/bloc.dart';
 import 'package:split_receipt/blocs/split/bloc.dart';
 import 'package:split_receipt/components/app_page.dart';
+import 'package:split_receipt/components/paper_backdrop.dart';
 import 'package:split_receipt/components/receipt/receipt.dart';
 import 'package:split_receipt/components/receipt/receipt_printer.dart';
 import 'package:split_receipt/models/bill.dart';
@@ -74,34 +75,36 @@ class _ResultPageState extends State<ResultPage> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppPage.maxContentWidth,
-            ),
-            child: ReceiptPrinter(
-              animate: widget.animate,
-              lineCount: _lineCount(bill),
-              receipt: RepaintBoundary(
-                key: _receiptKey,
-                child: Receipt(bill: bill),
+      body: PaperBackdrop(
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppPage.maxContentWidth,
               ),
-              bottom: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                child: Row(
-                  spacing: 12,
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => PaymentsSheet.show(context, bill.id),
-                        child: const Text('Who paid?'),
+              child: ReceiptPrinter(
+                animate: widget.animate,
+                lineCount: _lineCount(bill),
+                receipt: RepaintBoundary(
+                  key: _receiptKey,
+                  child: Receipt(bill: bill),
+                ),
+                bottom: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                  child: Row(
+                    spacing: 12,
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => PaymentsSheet.show(context, bill.id),
+                          child: const Text('Who paid?'),
+                        ),
                       ),
-                    ),
-                    Expanded(
-                      child: ShareButton(bill: bill, receiptKey: _receiptKey),
-                    ),
-                  ],
+                      Expanded(
+                        child: ShareButton(bill: bill, receiptKey: _receiptKey),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -1,7 +1,7 @@
 name: split_receipt
 description: Split a bill between friends and print the result as a paper receipt.
 publish_to: none
-version: 0.1.0+4
+version: 0.1.1+5
 
 environment:
   sdk: ^3.14.0
@@ -57,9 +57,20 @@ flutter:
     - family: DMSerifDisplay
       fonts:
         - asset: assets/fonts/DMSerifDisplay-Regular.ttf
-    - family: VarelaRound
+    - family: CormorantSC
       fonts:
-        - asset: assets/fonts/VarelaRound-Regular.ttf
+        - asset: assets/fonts/CormorantSC-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/CormorantSC-Bold.ttf
+          weight: 700
+    - family: CourierPrime
+      fonts:
+        - asset: assets/fonts/CourierPrime-Regular.ttf
+        - asset: assets/fonts/CourierPrime-Bold.ttf
+          weight: 700
+    - family: VT323
+      fonts:
+        - asset: assets/fonts/VT323-Regular.ttf
     - family: ArchivoBlack
       fonts:
         - asset: assets/fonts/ArchivoBlack-Regular.ttf

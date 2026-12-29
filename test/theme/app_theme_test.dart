@@ -13,6 +13,12 @@ double _contrast(Color a, Color b) {
 
 void main() {
   for (final theme in AppTheme.values) {
+    test('${theme.name} prints readable receipts', () {
+      final stock = theme.stock;
+      expect(_contrast(stock.ink, stock.paper), greaterThan(7));
+      expect(_contrast(stock.inkFaded, stock.paper), greaterThan(4.5));
+    });
+
     for (final brightness in Brightness.values) {
       test('${theme.name} ${brightness.name} has readable text', () {
         final palette = theme.palette(brightness);

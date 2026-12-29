@@ -3,18 +3,17 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:split_receipt/components/receipt/torn_edge_clipper.dart';
 
-/// Colors of the paper and its print. A receipt is white in every theme.
-abstract final class ReceiptColors {
-  static const paper = Color(0xFFFBFBF8);
-  static const ink = Color(0xFF2A2A2E);
-  static const inkFaded = Color(0xFF5F5F66);
-}
-
-/// A strip of thermal paper, torn at both ends, that [child] is printed on.
+/// A strip of paper, torn at both ends, that [child] is printed on.
 class ReceiptPaper extends StatelessWidget {
-  const ReceiptPaper({super.key, required this.seed, required this.child});
+  const ReceiptPaper({
+    super.key,
+    required this.seed,
+    required this.color,
+    required this.child,
+  });
 
   final int seed;
+  final Color color;
   final Widget child;
 
   @override
@@ -26,7 +25,7 @@ class ReceiptPaper extends StatelessWidget {
       child: ClipPath(
         clipper: clipper,
         child: CustomPaint(
-          painter: _PaperPainter(seed),
+          painter: _PaperPainter(seed, color),
           child: Padding(
             padding: const EdgeInsets.symmetric(
               vertical: TornEdgeClipper.depth,
@@ -68,16 +67,17 @@ class _ShadowPainter extends CustomPainter {
 /// Paper with the marks of a real one: it curls along its length, has specks
 /// in the pulp and a few soft creases from being folded into a pocket.
 class _PaperPainter extends CustomPainter {
-  const _PaperPainter(this.seed);
+  const _PaperPainter(this.seed, this.color);
 
   final int seed;
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     final random = math.Random(seed);
 
-    canvas.drawRect(rect, Paint()..color = ReceiptColors.paper);
+    canvas.drawRect(rect, Paint()..color = color);
     _paintCreases(canvas, size, random);
     _paintSpecks(canvas, size, random);
 
@@ -151,5 +151,6 @@ class _PaperPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_PaperPainter oldDelegate) => oldDelegate.seed != seed;
+  bool shouldRepaint(_PaperPainter oldDelegate) =>
+      oldDelegate.seed != seed || oldDelegate.color != color;
 }

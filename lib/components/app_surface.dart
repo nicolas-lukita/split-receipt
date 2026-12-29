@@ -27,7 +27,7 @@ class AppSurface extends StatelessWidget {
       ),
       child: Material(
         type: MaterialType.transparency,
-        // Border has no inner path to clip to; a ledger row is a plain
+        // Border has no inner path to clip to; a ruled row is a plain
         // rectangle anyway.
         shape: tokens.style == UiStyle.ledger ? null : tokens.surfaceShape,
         clipBehavior: tokens.style == UiStyle.ledger
@@ -35,7 +35,10 @@ class AppSurface extends StatelessWidget {
             : Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          child: Padding(padding: padding, child: child),
+          child: Padding(
+            padding: padding.add(tokens.surfaceInsets),
+            child: child,
+          ),
         ),
       ),
     );

@@ -19,7 +19,8 @@ From the overhaul request of 2026-12-25:
 ## Status
 
 Last updated: 2026-12-29. PRs 1 to 10 are merged, and 0.1.0+4 is on the
-internal track of Google Play. `feat/app-icon` holds the new icon.
+internal track of Google Play. PRs 12 and 13 make up 0.1.1+5: merge 13 into 12
+first, then 12 into `main`, so that they are released together.
 
 | # | Branch | Content |
 | --- | --- | --- |
@@ -33,16 +34,16 @@ internal track of Google Play. `feat/app-icon` holds the new icon.
 | 8 | `ci/play-store-deploy` | CI, Play deploy, integration test |
 | 9 | `docs/project-reference` | These documents |
 | 10 | `fix/sheet-safe-area` | Sheets keep to the safe area, neutral bill name |
+| 12 | `feat/app-icon` | New app icon, also for dark mode and themed icons |
+| 13 | `feat/receipt-themes` | Themes and styles based on real receipts, 0.1.1+5 |
 
-Checked on 2026-12-25: 88 unit and widget tests; the integration test on iOS
-27.2 and Android 16 (Android before a last fix to chip colors); a signed
-Android bundle and an unsigned iOS release build.
+Checked on 2026-12-29: 99 unit and widget tests, and the integration test on
+iOS 27.2 and Android 16.
 
 ## Open
 
-- [ ] Merge the new app icon, and raise the version to release it
+- [ ] Merge PRs 13 and 12, which uploads 0.1.1+5 to the internal track
 - [ ] Upload `assets/app_icon/play_store.png` to the store listing
-- [ ] Choose the default theme and style; Thermal with Ticket for now
 
 ### Ideas, not planned
 
@@ -55,6 +56,17 @@ Android bundle and an unsigned iOS release build.
 ## Change log
 
 Newest first. Add a dated entry for every change.
+
+### 2026-12-29: receipt themes, 0.1.1+5
+
+- **Added:** themes Carbon copy, Guest check, Cash register, Take-away, Dot
+  matrix and Fine dining; styles Tear-off, Keys, Stamp, Form and Menu card; page patterns, dot leaders, a
+  lit total display, and receipts on the paper of the theme
+- **Changed:** Thermal is now Thermal roll, with Tear-off as its style; Ticket
+  is shown as Stub and Ledger as Ruled. Thermal roll got a printer on the
+  home page, a back print and a red total, as black on white alone was dull
+- **Removed:** themes Night market, Trattoria, Lagoon and Riso; styles Soft and
+  Block. Who used one gets the default.
 
 ### 2026-12-29: app icon
 

@@ -19,20 +19,20 @@ void main() {
     await tester.tap(find.byTooltip('Appearance'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Night market'));
+    await tester.tap(find.text('Carbon copy'));
     await tester.pumpAndSettle();
-    expect(bloc.state.theme, AppTheme.nightMarket);
+    expect(bloc.state.theme, AppTheme.carbonCopy);
 
     await tester.scrollUntilVisible(
-      find.text('Block'),
+      find.text('Stamp'),
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('Block'));
+    await tester.tap(find.text('Stamp'));
     await tester.pumpAndSettle();
-    expect(bloc.state.style, UiStyle.block);
+    expect(bloc.state.style, UiStyle.stamp);
     expect(
-      Theme.of(tester.element(find.text('Block'))).brightness,
+      Theme.of(tester.element(find.text('Stamp'))).brightness,
       Brightness.light,
     );
   });

@@ -16,17 +16,17 @@ void main() {
     'a theme brings its suggested style, which can then be changed',
     build: SettingsBloc.new,
     act: (bloc) => bloc
-      ..add(const ThemeSelected(AppTheme.riso))
+      ..add(const ThemeSelected(AppTheme.takeAway))
       ..add(const StyleSelected(UiStyle.ledger)),
     expect: () => const [
-      SettingsState(theme: AppTheme.riso, style: UiStyle.block),
-      SettingsState(theme: AppTheme.riso, style: UiStyle.ledger),
+      SettingsState(theme: AppTheme.takeAway, style: UiStyle.stamp),
+      SettingsState(theme: AppTheme.takeAway, style: UiStyle.ledger),
     ],
   );
 
   test('restores the appearance after a restart', () async {
     final first = SettingsBloc()
-      ..add(const ThemeSelected(AppTheme.lagoon))
+      ..add(const ThemeSelected(AppTheme.register))
       ..add(const ThemeModeSelected(ThemeMode.dark));
     await pumpEventQueue();
     await first.close();

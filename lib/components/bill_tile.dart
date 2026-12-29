@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:split_receipt/components/app_surface.dart';
 import 'package:split_receipt/helpers/money.dart';
 import 'package:split_receipt/models/bill.dart';
+import 'package:split_receipt/theme/app_tokens.dart';
 
 /// A bill in a list, with its total and how many people have paid.
 class BillTile extends StatelessWidget {
@@ -41,7 +42,7 @@ class BillTile extends StatelessWidget {
             children: [
               Text(
                 formatMoney(bill.total, bill.currency),
-                style: textTheme.titleMedium,
+                style: AppTokens.of(context).amountStyle,
               ),
               Text(
                 bill.isSettled
