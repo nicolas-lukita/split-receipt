@@ -13,12 +13,14 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.style,
     this.pattern = PaperPattern.plain,
     this.stock = const ReceiptStock(),
+    this.printsInRed = false,
   });
 
   final AppPalette palette;
   final UiStyle style;
   final PaperPattern pattern;
   final ReceiptStock stock;
+  final bool printsInRed;
 
   static AppTokens of(BuildContext context) {
     return Theme.of(context).extension<AppTokens>()!;
@@ -29,6 +31,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     fontFamily: stock.font,
     fontSize: 16 * stock.fontScale,
     fontWeight: stock.strongWeight,
+    fontFeatures: ReceiptStock.figures,
     height: 1.2,
     color: palette.ink,
   );
@@ -45,6 +48,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
       UiStyle.keys => KeycapBorder(lipColor: palette.outline),
       UiStyle.stamp => StampBorder(color: palette.support),
       UiStyle.form => FormBorder(color: palette.outline),
+      UiStyle.menuCard => MenuCardBorder(color: palette.outline),
     };
   }
 
@@ -53,7 +57,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     return switch (style) {
       UiStyle.tearOff => const EdgeInsets.only(bottom: TearOffBorder.depth),
       UiStyle.keys => const EdgeInsets.only(bottom: KeycapBorder.lip),
-      UiStyle.stamp => const EdgeInsets.all(4),
+      UiStyle.stamp || UiStyle.menuCard => const EdgeInsets.all(4),
       UiStyle.form => const EdgeInsets.symmetric(horizontal: FormBorder.strip),
       UiStyle.ticket || UiStyle.ledger => EdgeInsets.zero,
     };
@@ -61,7 +65,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
 
   double get cornerRadius {
     return switch (style) {
-      UiStyle.tearOff || UiStyle.ledger => 2,
+      UiStyle.tearOff || UiStyle.ledger || UiStyle.menuCard => 2,
       UiStyle.ticket || UiStyle.stamp => 6,
       UiStyle.keys => 10,
       UiStyle.form => 0,
@@ -88,7 +92,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
       UiStyle.ticket ||
       UiStyle.ledger ||
       UiStyle.stamp ||
-      UiStyle.form => const [],
+      UiStyle.form ||
+      UiStyle.menuCard => const [],
     };
   }
 
@@ -98,12 +103,14 @@ class AppTokens extends ThemeExtension<AppTokens> {
     UiStyle? style,
     PaperPattern? pattern,
     ReceiptStock? stock,
+    bool? printsInRed,
   }) {
     return AppTokens(
       palette: palette ?? this.palette,
       style: style ?? this.style,
       pattern: pattern ?? this.pattern,
       stock: stock ?? this.stock,
+      printsInRed: printsInRed ?? this.printsInRed,
     );
   }
 

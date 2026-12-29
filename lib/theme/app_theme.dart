@@ -15,6 +15,7 @@ enum AppTheme {
     displayWeight: FontWeight.w600,
     suggestedStyle: UiStyle.tearOff,
     pattern: PaperPattern.rollEnd,
+    printsInRed: true,
     stock: ReceiptStock(),
     light: AppPalette(
       background: Color(0xFFE9E9E7),
@@ -214,6 +215,45 @@ enum AppTheme {
       onAccent: Color(0xFF150F24),
       support: Color(0xFFFF86B4),
     ),
+  ),
+
+  /// The card of a fine restaurant, and in the dark its leather bill folder.
+  fineDining(
+    label: 'Fine dining',
+    description: 'Ivory card, gold rules, burgundy ink',
+    displayFont: 'CormorantSC',
+    displayScale: 1.2,
+    displayWeight: FontWeight.w700,
+    suggestedStyle: UiStyle.menuCard,
+    pattern: PaperPattern.damask,
+    stock: ReceiptStock(
+      paper: Color(0xFFFFFBF0),
+      ink: Color(0xFF4A1020),
+      inkFaded: Color(0xFF6E5250),
+      font: 'CormorantSC',
+      fontScale: 1.22,
+      strongWeight: FontWeight.w700,
+    ),
+    light: AppPalette(
+      background: Color(0xFFF1E9DA),
+      surface: Color(0xFFFFFCF5),
+      ink: Color(0xFF33141C),
+      inkMuted: Color(0xFF69534F),
+      outline: Color(0xFFC2A565),
+      accent: Color(0xFF5E1527),
+      onAccent: Color(0xFFF9EBCB),
+      support: Color(0xFF775714),
+    ),
+    dark: AppPalette(
+      background: Color(0xFF1C0D12),
+      surface: Color(0xFF2E171E),
+      ink: Color(0xFFF7EBD6),
+      inkMuted: Color(0xFFC4ACA2),
+      outline: Color(0xFF8F713D),
+      accent: Color(0xFFDDBB70),
+      onAccent: Color(0xFF1C0D12),
+      support: Color(0xFFE3C27C),
+    ),
   );
 
   const AppTheme({
@@ -227,6 +267,7 @@ enum AppTheme {
     required this.light,
     required this.dark,
     this.displayScale = 1,
+    this.printsInRed = false,
   });
 
   final String label;
@@ -243,6 +284,10 @@ enum AppTheme {
   final UiStyle suggestedStyle;
 
   final PaperPattern pattern;
+
+  /// Two-color print: the total is a red band, and the home page opens with a
+  /// printer that feeds out the title.
+  final bool printsInRed;
 
   /// What receipts are printed on.
   final ReceiptStock stock;

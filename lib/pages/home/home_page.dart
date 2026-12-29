@@ -10,10 +10,12 @@ import 'package:split_receipt/components/bill_tile.dart';
 import 'package:split_receipt/models/bill.dart';
 import 'package:split_receipt/pages/appearance/appearance_page.dart';
 import 'package:split_receipt/pages/history/history_page.dart';
+import 'package:split_receipt/pages/home/components/printer_header.dart';
 import 'package:split_receipt/pages/home/components/sample_receipt.dart';
 import 'package:split_receipt/pages/home/components/split_mode_card.dart';
 import 'package:split_receipt/pages/items/items_page.dart';
 import 'package:split_receipt/pages/result/result_page.dart';
+import 'package:split_receipt/theme/app_tokens.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -51,7 +53,10 @@ class HomePage extends StatelessWidget {
         SliverList.list(
           children: [
             const SizedBox(height: 24),
-            Text('Split the bill', style: textTheme.displaySmall),
+            if (AppTokens.of(context).printsInRed)
+              const PrinterHeader(title: 'Split the bill')
+            else
+              Text('Split the bill', style: textTheme.displaySmall),
             const SizedBox(height: 24),
             SplitModeCard(
               icon: Icons.groups_outlined,

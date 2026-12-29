@@ -173,6 +173,55 @@ class KeycapBorder extends OutlinedBorder {
   int get hashCode => Object.hash(lipColor, side);
 }
 
+/// A printed card with scooped corners and a fine double rule.
+class MenuCardBorder extends ShapeBorder {
+  const MenuCardBorder({required this.color});
+
+  final Color color;
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
+
+  Path _card(Rect rect, double scoop) {
+    final radius = Radius.circular(scoop);
+    Offset at(double x, double y) => Offset(x, y);
+    final Rect(:left, :top, :right, :bottom) = rect;
+    return Path()
+      ..moveTo(left + scoop, top)
+      ..lineTo(right - scoop, top)
+      ..arcToPoint(at(right, top + scoop), radius: radius, clockwise: false)
+      ..lineTo(right, bottom - scoop)
+      ..arcToPoint(at(right - scoop, bottom), radius: radius, clockwise: false)
+      ..lineTo(left + scoop, bottom)
+      ..arcToPoint(at(left, bottom - scoop), radius: radius, clockwise: false)
+      ..lineTo(left, top + scoop)
+      ..arcToPoint(at(left + scoop, top), radius: radius, clockwise: false)
+      ..close();
+  }
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) =>
+      _card(rect, 9);
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      getOuterPath(rect, textDirection: textDirection);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
+    Paint line(double width) => Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width;
+    canvas
+      ..drawPath(_card(rect.deflate(0.75), 9), line(1.5))
+      ..drawPath(_card(rect.deflate(4.5), 9), line(0.75));
+  }
+
+  @override
+  ShapeBorder scale(double t) => this;
+}
+
 /// A row of perforations along the bottom, for app bars.
 class PerforatedBorder extends ShapeBorder {
   const PerforatedBorder({required this.color});

@@ -34,6 +34,7 @@ class _PrintedReceipt extends StatelessWidget {
     fontFamily: stock.font,
     fontSize: 14 * stock.fontScale,
     height: 1.45 / stock.fontScale,
+    fontFeatures: ReceiptStock.figures,
     color: stock.ink,
   );
   TextStyle get _strong => TextStyle(fontWeight: stock.strongWeight);

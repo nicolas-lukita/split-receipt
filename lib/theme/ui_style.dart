@@ -5,7 +5,8 @@ enum UiStyle {
   ledger('Ruled', 'Printed lines, no boxes'),
   keys('Keys', 'Raised buttons and a lit display'),
   stamp('Stamp', 'Double frame, inked by hand'),
-  form('Form', 'Punched edges, continuous paper');
+  form('Form', 'Punched edges, continuous paper'),
+  menuCard('Menu card', 'Gold rules, scooped corners');
 
   const UiStyle(this.label, this.description);
 

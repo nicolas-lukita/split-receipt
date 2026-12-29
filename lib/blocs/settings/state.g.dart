@@ -41,6 +41,7 @@ const _$AppThemeEnumMap = {
   AppTheme.register: 'register',
   AppTheme.takeAway: 'takeAway',
   AppTheme.dotMatrix: 'dotMatrix',
+  AppTheme.fineDining: 'fineDining',
 };
 
 const _$UiStyleEnumMap = {
@@ -50,6 +51,7 @@ const _$UiStyleEnumMap = {
   UiStyle.keys: 'keys',
   UiStyle.stamp: 'stamp',
   UiStyle.form: 'form',
+  UiStyle.menuCard: 'menuCard',
 };
 
 const _$ThemeModeEnumMap = {

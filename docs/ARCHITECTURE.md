@@ -52,7 +52,8 @@ shape and shadow.
 | `AppSurface` | Cards, with the borders from `ticket_border.dart` and `till_borders.dart` |
 | `PaperBackdrop` | The pattern behind a page |
 | `LeaderRow` | A label, dots and an amount |
-| `TotalDisplay` | The running total; a lit display in the Keys style |
+| `TotalDisplay` | The running total; a lit display in the Keys style, a red band in themes with `printsInRed` |
+| `PrinterHeader` | The home title coming out of a printer, in themes with `printsInRed` |
 
 To add a theme or style, add an enum value and handle it in the switches the
 compiler points out. `test/theme/app_theme_test.dart` checks new palettes.
@@ -89,7 +90,7 @@ device with real storage. CI runs everything except the integration test.
 | 2026-12-25 | Whole minor units for money | Doubles made shares differ from the total |
 | 2026-12-25 | Assign people per item on one page | One page per person made it hard to see what was unassigned |
 | 2026-12-25 | Block printing while an item is unassigned | Otherwise part of the bill is paid by nobody |
-| 2026-12-25 | Separate theme and style | 36 looks from 12 definitions |
+| 2026-12-25 | Separate theme and style | 49 looks from 14 definitions |
 | 2026-12-25 | `json_serializable` and `equatable`, no `freezed` | Already in use, and the models are small |
 | 2026-12-25 | Fonts bundled as assets | Work offline and need no network request |
 | 2026-12-25 | Receipt drawn in code, no images | Sharp at any size, and every receipt differs |

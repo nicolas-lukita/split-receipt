@@ -16,6 +16,7 @@ ThemeData buildTheme(AppTheme theme, UiStyle style, Brightness brightness) {
     style: style,
     pattern: theme.pattern,
     stock: theme.stock,
+    printsInRed: theme.printsInRed,
   );
   final textTheme = _textTheme(theme, palette);
 
@@ -195,7 +196,9 @@ InputDecorationTheme _inputTheme(AppTokens tokens) {
   InputBorder border(Color color, double width) {
     final side = BorderSide(color: color, width: width);
     return switch (style) {
-      UiStyle.ledger || UiStyle.form => UnderlineInputBorder(borderSide: side),
+      UiStyle.ledger ||
+      UiStyle.form ||
+      UiStyle.menuCard => UnderlineInputBorder(borderSide: side),
       UiStyle.tearOff ||
       UiStyle.ticket ||
       UiStyle.keys ||
@@ -208,7 +211,10 @@ InputDecorationTheme _inputTheme(AppTokens tokens) {
 
   final idle = switch (style) {
     UiStyle.ledger || UiStyle.form || UiStyle.stamp => palette.ink,
-    UiStyle.tearOff || UiStyle.ticket || UiStyle.keys => palette.outline,
+    UiStyle.tearOff ||
+    UiStyle.ticket ||
+    UiStyle.keys ||
+    UiStyle.menuCard => palette.outline,
   };
   final label = TextStyle(fontFamily: _bodyFont, color: palette.inkMuted);
 

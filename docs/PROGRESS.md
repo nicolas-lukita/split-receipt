@@ -61,11 +61,12 @@ Newest first. Add a dated entry for every change.
 
 ### 2026-12-29: receipt themes
 
-- **Added:** themes Carbon copy, Guest check, Cash register, Take-away and Dot
-  matrix; styles Tear-off, Keys, Stamp and Form; page patterns, dot leaders, a
+- **Added:** themes Carbon copy, Guest check, Cash register, Take-away, Dot
+  matrix and Fine dining; styles Tear-off, Keys, Stamp, Form and Menu card; page patterns, dot leaders, a
   lit total display, and receipts on the paper of the theme
 - **Changed:** Thermal is now Thermal roll, with Tear-off as its style; Ticket
-  is shown as Stub and Ledger as Ruled
+  is shown as Stub and Ledger as Ruled. Thermal roll got a printer on the
+  home page, a back print and a red total, as black on white alone was dull
 - **Removed:** themes Night market, Trattoria, Lagoon and Riso; styles Soft and
   Block. Who used one gets the default.
 

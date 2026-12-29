@@ -68,12 +68,13 @@ mode.
 
 | Theme | Character | Page | Title font | Suggested style |
 | --- | --- | --- | --- | --- |
-| Thermal roll | Black print on white | Red end-of-roll stripes on both sides | IBM Plex Mono | Tear-off |
+| Thermal roll | Black and red print on white | Red end-of-roll stripes, over a faint back print of the app name | IBM Plex Mono | Tear-off |
 | Carbon copy | Yellow sheet, blue print; the carbon sheet in dark mode | Plain | Courier Prime | Stub |
 | Guest check | Green order pad of a diner | Red margin line | DM Serif Display | Ruled |
 | Cash register | Putty plastic, red total key | Plain | Barlow Condensed | Keys |
 | Take-away | Brown paper bag, stamped in red | Paper fibres | Archivo Black | Stamp |
 | Dot matrix | Violet ribbon on continuous paper | Tinted bars | VT323 | Form |
+| Fine dining | Ivory card, gold rules, burgundy ink; a leather bill folder in dark mode | Damask | Cormorant SC | Menu card |
 
 | Style | Shape |
 | --- | --- |
@@ -83,6 +84,11 @@ mode.
 | Keys | Raised keys, and the total on a lit display |
 | Stamp | Double frame |
 | Form | Punched strips and perforations on both sides |
+| Menu card | Scooped corners and a fine double rule |
+
+Thermal roll prints in two colors: the running total is a red band, and the
+home page opens with a printer that feeds out the title. With reduced motion
+the title is there at once.
 
 In every style, dots lead from an item to its price, amounts use the font of
 the receipt, and a perforation closes the app bar.

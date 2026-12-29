@@ -2,7 +2,8 @@
 enum PaperPattern {
   plain,
 
-  /// The red stripes that warn that the roll is about to end.
+  /// The red stripes that warn that the roll is about to end, over the faint
+  /// print on the back of the paper.
   rollEnd,
 
   /// The red margin line of an order pad.
@@ -13,4 +14,7 @@ enum PaperPattern {
 
   /// The tinted bars of continuous printer paper.
   bars,
+
+  /// The woven ornament of a damask tablecloth.
+  damask,
 }

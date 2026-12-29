@@ -9,6 +9,7 @@ class LeaderRow extends StatelessWidget {
     required this.amount,
     this.labelStyle,
     this.amountStyle,
+    this.dotColor,
   });
 
   final String label;
@@ -19,6 +20,9 @@ class LeaderRow extends StatelessWidget {
 
   /// The print of the receipt by default.
   final TextStyle? amountStyle;
+
+  /// The muted ink by default.
+  final Color? dotColor;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +39,7 @@ class LeaderRow extends StatelessWidget {
               text: TextSpan(text: label, style: style),
               textScaler: MediaQuery.textScalerOf(context),
               textDirection: Directionality.of(context),
-              color: tokens.palette.inkMuted,
+              color: dotColor ?? tokens.palette.inkMuted,
             ),
             child: Text(label, style: style),
           ),

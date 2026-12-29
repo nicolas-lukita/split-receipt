@@ -4,8 +4,8 @@ import 'package:split_receipt/theme/app_tokens.dart';
 import 'package:split_receipt/theme/till_borders.dart';
 import 'package:split_receipt/theme/ui_style.dart';
 
-/// The running total: a printed line, or the lit display of a register in the
-/// [UiStyle.keys] style.
+/// The running total: a printed line, a red band in themes that print in red,
+/// or the lit display of a register in the [UiStyle.keys] style.
 class TotalDisplay extends StatelessWidget {
   const TotalDisplay({super.key, required this.amount});
 
@@ -18,6 +18,27 @@ class TotalDisplay extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
+
+    if (tokens.style != UiStyle.keys && tokens.printsInRed) {
+      final color = Theme.of(context).colorScheme.onSecondary;
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: tokens.palette.support,
+          borderRadius: BorderRadius.circular(tokens.cornerRadius),
+        ),
+        child: LeaderRow(
+          label: 'Total',
+          amount: amount,
+          labelStyle: textTheme.titleLarge!.copyWith(color: color),
+          amountStyle: tokens.amountStyle.copyWith(
+            fontSize: 24 * tokens.stock.fontScale,
+            color: color,
+          ),
+          dotColor: color,
+        ),
+      );
+    }
 
     if (tokens.style != UiStyle.keys) {
       return DecoratedBox(

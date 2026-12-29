@@ -57,6 +57,12 @@ flutter:
     - family: DMSerifDisplay
       fonts:
         - asset: assets/fonts/DMSerifDisplay-Regular.ttf
+    - family: CormorantSC
+      fonts:
+        - asset: assets/fonts/CormorantSC-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/CormorantSC-Bold.ttf
+          weight: 700
     - family: CourierPrime
       fonts:
         - asset: assets/fonts/CourierPrime-Regular.ttf

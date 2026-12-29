@@ -12,6 +12,12 @@ class ReceiptStock {
     this.strongWeight = FontWeight.w600,
   });
 
+  /// Digits of equal width and height, so that amounts line up.
+  static const figures = [
+    FontFeature.liningFigures(),
+    FontFeature.tabularFigures(),
+  ];
+
   final Color paper;
   final Color ink;
   final Color inkFaded;
